@@ -28,7 +28,7 @@ description: "ファイル・ディレクトリ・コード識別子・ブラン
 
 ## ブランチ
 
-- 形式: `<type>/<Issue番号>-<kebab-case の概要>`（`<type>` は `.claude/rules/commit.md` と同じ）
+- 形式: `<type>/<Issue番号>-<kebab-case の概要>`（`<type>` は `.claude/rules/github-commit.md` と同じ）
 - 例: `feat/27-ssr-entry`
 - Issue が無い場合は `<type>/<概要>`
 - Claude Code のクラウド環境など、ブランチ名が指定される環境ではその指定に従う

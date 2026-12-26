@@ -1,5 +1,5 @@
 ---
-name: commit
+name: github-commit
 description: "git コミットメッセージの書き方とコミットの単位。コミットするときに従う"
 ---
 
