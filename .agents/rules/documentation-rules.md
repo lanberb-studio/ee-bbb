@@ -13,6 +13,8 @@
   - 詳細な内容（`docs/` に書いてリンクする）
   - 設計メモ・議論中の内容へのリンク（Issue #1 など）
 - `docs/` の設計書・`.agents/rules/` のルールを追加・改名・削除したら、AGENTS.md のリンクと表を更新する
+- 必読ルールのパスは `@.agents/rules/<ファイル名>.md` の形で書く。Markdownリンクやバッククォートで囲まない
+  - 理由: Claude Code は `.agents/` を自動で読まないが、AGENTS.md 内の `@パス` を読み込み指示として扱い、起動時に読み込む。他のエージェントにはパスとして見える
 
 ## CLAUDE.md
 
@@ -23,7 +25,6 @@
 
 - `docs/`: 設計書
 - `.agents/rules/`: エージェントが従うルール（作業手順・運用ルール）
-- `.claude/rules` は `.agents/rules/` へのシンボリックリンク（Claude Code は `.agents/` を読まず `.claude/rules/` を自動で読むため）。編集は `.agents/rules/` 側で行う
 
 ## ファイルの分け方
 

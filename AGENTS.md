@@ -13,5 +13,5 @@ AIエージェント向けの入口。作業前に必ず読むこと。
 
 | 作業 | ルール |
 | --- | --- |
-| Issueの作成・整理、Projectの操作 | [.agents/rules/github-issue-and-project-rules.md](.agents/rules/github-issue-and-project-rules.md) |
-| AGENTS.md・CLAUDE.md・`docs/`・`.agents/rules/` の作成・更新 | [.agents/rules/documentation-rules.md](.agents/rules/documentation-rules.md) |
+| Issueの作成・整理、Projectの操作 | @.agents/rules/github-issue-and-project-rules.md |
+| AGENTS.md・CLAUDE.md・`docs/`・`.agents/rules/` の作成・更新 | @.agents/rules/documentation-rules.md |
