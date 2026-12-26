@@ -1,6 +1,6 @@
 ---
 name: github-pull-request
-description: "Pull Request のタイトル・本文テンプレート・マージの扱い。Pull Request を作成・更新するときに使う"
+description: "Pull Request のタイトル・本文テンプレート・ドラフト運用。Pull Request を作成・更新するときに使う"
 ---
 
 # Pull Request ルール
