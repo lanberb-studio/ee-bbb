@@ -1,6 +1,6 @@
 # ドキュメント運用ルール
 
-対象: `AGENTS.md`、`CLAUDE.md`、`docs/`、`.agents/rules/` の作成・更新。
+対象: `AGENTS.md`、`CLAUDE.md`、`docs/` の作成・更新と、全ドキュメント共通の書き方。ルール・スキルの作り方は `.agents/rules/rules-and-skills-authoring-rules.md`。
 
 ## AGENTS.md
 
@@ -8,30 +8,27 @@
 - 書くもの:
   - プロジェクトの概要（数行）
   - 清書された設計書へのリンク
-  - 作業別の必読ルール（`.agents/rules/`）の表
+  - 作業別の必読ルールの表
 - 書かないもの:
   - 詳細な内容（`docs/` に書いてリンクする）
   - 設計メモ・議論中の内容へのリンク（Issue #1 など）
-- `docs/` の設計書・`.agents/rules/` のルールを追加・改名・削除したら、AGENTS.md のリンクと表を更新する
-- 必読ルールのパスは `@.agents/rules/<ファイル名>.md` の形で書く。Markdownリンクやバッククォートで囲まない
-  - 理由: Claude Code は `.agents/` を自動で読まないが、AGENTS.md 内の `@パス` を読み込み指示として扱い、起動時に読み込む。他のエージェントにはパスとして見える
+- `docs/` の設計書を追加・改名・削除したら、AGENTS.md のリンクを更新する
 
 ## CLAUDE.md
 
 - 中身は `@AGENTS.md` の1行のみ。内容を書かない
 - 理由: Claude Code は CLAUDE.md が無いときだけ AGENTS.md を読む。CLAUDE.md から読み込ませ、どのバージョンでも AGENTS.md を読ませる
 
-## 置き場所
+## docs/
 
-- `docs/`: 設計書
-- `.agents/rules/`: エージェントが従うルール（作業手順・運用ルール）
+- 置くもの: 設計書
+- 設計書は清書。決定事項のみ書く。議論・未決事項はIssueで扱い、設計書からはIssue番号で参照する
+- `docs/blog/` は記事データの置き場で、このルールの対象外
 
 ## ファイルの分け方
 
 - 内容はドキュメント単位でファイルを分ける。1ファイルに項目を足し続けない
 - ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `.agents/rules/github-issue-and-project-rules.md`）
-- 設計書は清書。決定事項のみ書く。議論・未決事項はIssueで扱い、設計書からはIssue番号で参照する
-- `docs/blog/` は記事データの置き場で、このルールの対象外
 
 ## 書き方
 
