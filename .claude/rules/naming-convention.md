@@ -1,38 +1,59 @@
 ---
 name: naming-convention
-description: "ファイル・ディレクトリ・コード識別子・ブランチの命名規則。ファイルやブランチを作る・名前を付けるときに従う"
+description: "ファイル・ディレクトリ・コード識別子の命名規則。ファイルやディレクトリを作る、名前を付けるときに従う"
 ---
 
 # 命名規則
 
-## ファイル・ディレクトリ
-
-| 対象 | 形式 | 例 |
-| --- | --- | --- |
-| Reactコンポーネント | PascalCase。ファイル名 = コンポーネント名 | `BlogList.tsx` |
-| CSS Modules | コンポーネントと同名 + `.module.css` | `BlogList.module.css` |
-| フック | `use` + PascalCase | `useTheme.ts` |
-| その他の TS モジュール | camelCase | `apiRouter.ts` |
-| ディレクトリ | kebab-case（コンポーネント単位のディレクトリは PascalCase） | `features/blog/`、`unit/Button/` |
-| 画像等のアセット | snake_case | `arrow_left.svg` |
-| ドキュメント・ルール・スキル | kebab-case の英語。コンテキストが無くても内容が推測できる名前 | `naming-convention.md`、`github-pull-request/` |
-
 ## 共通
 
+- 大原則: 簡潔さと正確さの2点を守る
+- 英語で書く
 - 略語を使わない（例: `pr` ではなく `pull-request`、`btn` ではなく `button`）。広く定着した語（`id`、`url`、`api`、`html`、`css` 等）は可
 
-## コード識別子
+## ファイル名・ディレクトリ名
 
-| 対象 | 形式 | 例 |
-| --- | --- | --- |
-| 変数・関数 | camelCase | `listImages` |
-| コンポーネント・型・インターフェース | PascalCase | `BlogList`、`ThemeMode` |
-| モジュール直下の定数 | UPPER_SNAKE_CASE | `GLOBAL_TRANSITION_DURATION` |
-| boolean | `is` / `has` / `can` で始める | `isOpen` |
+ルートからのディレクトリごとに規則を分ける。
 
-## ブランチ
+### AIエージェントの設定（`.claude/` 等）
 
-- 形式: `<type>/<Issue番号>-<kebab-case の概要>`（`<type>` は `.claude/skills/github-commit/SKILL.md` と同じ）
-- 例: `feat/27-ssr-entry`
-- Issue が無い場合は `<type>/<概要>`
-- Claude Code のクラウド環境など、ブランチ名が指定される環境ではその指定に従う
+- 正確さを簡潔さより優先する。名前から内容を推測できること
+- 余分な単語を付けない:
+  - ディレクトリ名と同じ単語をファイル名に重ねない（例: `rules/documentation.md`。`rules/documentation-rules.md` にしない）
+  - 無くても内容を推論できる単語を付けない
+- 上記を満たした上で、視覚的な簡潔さを意識する
+- 形式は lower kebab-case
+
+### `src/`（`src/assets/` を除く）
+
+- ディレクトリ名: 1語が望ましい
+  - 2語以上になる場合は、ディレクトリの責務が大きすぎる可能性がある。作業を止めて作業者に確認する
+- ファイル名: lowerCamelCase（例: `apiRouter.ts`、`useTheme.ts`）
+- コンポーネントのファイル名・コンポーネント名: UpperCamelCase
+  - 形式: `<ドメイン名><UI名>`（例: `BlogList.tsx`）
+  - ドメイン名: 機能名。コンポーネントを格納しているディレクトリ名を使う
+  - UI名: 広く知られたUIコンポーネント名を、機能全体で共通の語として使う
+    - 一覧: `List`
+    - 一覧の1行・1アイテム: `Item`
+    - ダイアログ: `Modal`
+    - ボタン: `Button`
+    - アイコン: `Icon`
+  - 同じドメイン内で同じUIのコンポーネントが複数必要な場合は、ドメイン名とUI名の間に識別する語を入れる（例: `BlogTagList.tsx`、`BlogArticleList.tsx`）
+- CSS Modules: 対応するコンポーネントと同名 + `.module.css`（例: `BlogList.module.css`）
+
+### `src/assets/`（静的アセット）
+
+- ディレクトリ名: 1語が望ましい。機能名（ドメイン名）が望ましい
+- ファイル名: lower kebab-case（例: `arrow-left.svg`）
+
+### その他
+
+- `docs/`: lower kebab-case
+- 上記以外: そのファイルを使うツールが指定する規則、無ければ一般的に使われている規則に従う
+
+## コード
+
+- 変数・関数: lowerCamelCase（例: `listImages`）
+- コンポーネント・型・インターフェース: UpperCamelCase（例: `BlogList`、`ThemeMode`）
+- モジュール直下の定数: UPPER_SNAKE_CASE（例: `GLOBAL_TRANSITION_DURATION`）
+- boolean: `is` / `has` / `can` で始める（例: `isOpen`）

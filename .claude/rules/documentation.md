@@ -1,6 +1,6 @@
 ---
-name: documentation-rules
-description: "CLAUDE.md・docs/ の作成・更新ルールと、CLAUDE.md・docs/・ルール・スキル共通の書き方。ルール・スキル固有の作り方は rules-and-skills-authoring-rules.md"
+name: documentation
+description: "CLAUDE.md・docs/ の作成・更新ルールと、CLAUDE.md・docs/・ルール・スキル共通の書き方。ルール・スキル固有の作り方は rules-and-skills-authoring.md"
 paths:
   - "CLAUDE.md"
   - "docs/**/*.md"
@@ -31,7 +31,7 @@ paths:
 ## ファイルの分け方
 
 - 内容はドキュメント単位でファイルを分ける。1ファイルに項目を足し続けない
-- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case。略語を使わない（`.claude/rules/naming-convention.md`）
+- ファイル名・ディレクトリ名: `.claude/rules/naming-convention.md` に従う
 
 ## 書き方
 
