@@ -1,6 +1,6 @@
 ---
 name: github-issue-and-project-management
-description: "GitHub Issue の作成・整理と Project #5 の操作手順（Issueの単位、重複時の削除、ラベル、Status、設計メモ #1 の更新）。Issue を作る・整理する・ラベルを付ける、Project のボードを操作するときに使う"
+description: "GitHub Issue や Project を作成・整理・操作するときに使う"
 ---
 
 # GitHub Issue / Project 運用ルール

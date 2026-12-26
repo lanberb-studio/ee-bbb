@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: "CLAUDE.md・docs/ の作成・更新ルールと、CLAUDE.md・docs/・ルール・スキル共通の書き方。ルール・スキル固有の作り方は rules-and-skills.md"
+description: "CLAUDE.md・docs/ などのドキュメントを作成・更新するときに従う"
 paths:
   - "CLAUDE.md"
   - "docs/**/*.md"

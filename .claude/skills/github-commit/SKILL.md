@@ -1,6 +1,6 @@
 ---
 name: github-commit
-description: "git コミットメッセージの書き方とコミットの単位。コミットを作成するとき、コミットメッセージを書くときに使う"
+description: "git でコミットするときに使う"
 ---
 
 # コミットルール

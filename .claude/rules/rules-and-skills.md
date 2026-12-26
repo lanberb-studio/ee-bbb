@@ -1,6 +1,6 @@
 ---
 name: rules-and-skills
-description: ".claude/rules/（ルール）と .claude/skills/（スキル）の作成・改名・削除・更新ルール。ファイル名と書き方は documentation.md に従う"
+description: "ルール・スキルを作成・更新するときに従う"
 paths:
   - ".claude/rules/**/*.md"
   - ".claude/skills/**/*.md"
@@ -21,7 +21,7 @@ paths:
 | フィールド | 必須 | 制約 |
 | --- | --- | --- |
 | `name` | ○ | 64文字以内。小文字英数字とハイフンのみ。先頭・末尾のハイフン、連続ハイフン不可。ルールはファイル名（拡張子なし）、スキルはフォルダ名と一致させる |
-| `description` | ○ | 1024文字以内。何をするか・いつ使うかを書く |
+| `description` | ○ | 1024文字以内。いつ使うか（どの作業のときか）を書く。本文の内容は列挙しない（本文更新のたびに直す必要が出るため） |
 | `paths` | ルールのみ・任意 | Claude Code の形式。下記参照 |
 
 - スキルは Claude Code の追加フィールド（`allowed-tools` 等）も使える。必要な場合のみ書く
