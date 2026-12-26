@@ -1,6 +1,8 @@
-# GitHub Issue / Project 運用ルール
+---
+description: "GitHub Issue の作成・整理と Project #5 の操作ルール（Issueの単位、重複時の削除、ラベル、Status、設計メモ #1 の更新）"
+---
 
-対象: Issueの作成・整理、Project #5 の操作。
+# GitHub Issue / Project 運用ルール
 
 ## 1. Issueの単位
 

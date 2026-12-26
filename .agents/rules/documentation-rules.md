@@ -1,6 +1,8 @@
-# ドキュメント運用ルール
+---
+description: "AGENTS.md・CLAUDE.md・docs/ の作成・更新ルールと、全ドキュメント共通の書き方。ルール・スキルの作り方は rules-and-skills-authoring-rules.md"
+---
 
-対象: `AGENTS.md`、`CLAUDE.md`、`docs/` の作成・更新と、全ドキュメント共通の書き方。ルール・スキルの作り方は `.agents/rules/rules-and-skills-authoring-rules.md`。
+# ドキュメント運用ルール
 
 ## AGENTS.md
 
@@ -33,7 +35,7 @@
 ## 書き方
 
 - AIが読みやすい形にする:
-  - 冒頭に `対象: ...` を1行書く
+  - 冒頭に対象を1行で書く（`docs/` は `対象: ...` の行、ルールは frontmatter の `description`）
   - 前置きや冗長な日本語表現を使わない
   - 箇条書き・表を使う。順序が意味を持つ手順は番号付きリストにする
   - 完全一致が必要な文字列（ファイル名・ラベル名・Status名等）はコード表記にする
