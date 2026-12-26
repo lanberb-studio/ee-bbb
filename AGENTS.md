@@ -1,16 +1,16 @@
 # AGENTS.md
 
-このリポジトリで作業するAIエージェント向けの指示です。作業を始める前に必ず読んでください。
+AIエージェント向けの指示。作業前に必ず読むこと。
 
 - リポジトリ: lanberb-studio/ee-bbb（lanberbの個人Webサイト）
-- 言語: 日本語でやり取りする
-- 設計メモ: GitHub Issue #1。決まったことはここに反映する
-- タスク管理: GitHub Project「ee-bbb」（Organization lanberb-studio の Project #5）
+- 応答言語: 日本語
+- 設計メモ: Issue #1。決定事項はここに反映する
+- タスク管理: GitHub Project #5（Organization lanberb-studio）
 
-## 作業別に読むドキュメント
+## 作業別の必読ドキュメント
 
-該当する作業を始める前に、必ず対応するドキュメントを読むこと。
+該当する作業の前に必ず読むこと。
 
 | 作業 | ドキュメント |
 | --- | --- |
-| Issueを作る・整理する、Projectを操作する | [docs/ticketing.md](docs/ticketing.md) |
+| Issueの作成・整理、Projectの操作 | [docs/github-issue-and-project-rules.md](docs/github-issue-and-project-rules.md) |
