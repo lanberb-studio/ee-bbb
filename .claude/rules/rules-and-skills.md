@@ -1,5 +1,5 @@
 ---
-name: rules-and-skills-authoring
+name: rules-and-skills
 description: ".claude/rules/（ルール）と .claude/skills/（スキル）の作成・改名・削除・更新ルール。ファイル名と書き方は documentation.md に従う"
 paths:
   - ".claude/rules/**/*.md"
