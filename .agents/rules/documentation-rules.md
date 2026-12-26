@@ -23,6 +23,7 @@
 
 - `docs/`: 設計書
 - `.agents/rules/`: エージェントが従うルール（作業手順・運用ルール）
+- `.claude/rules` は `.agents/rules/` へのシンボリックリンク（Claude Code は `.agents/` を読まず `.claude/rules/` を自動で読むため）。編集は `.agents/rules/` 側で行う
 
 ## ファイルの分け方
 
