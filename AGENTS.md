@@ -1,11 +1,17 @@
 # AGENTS.md
 
-AIエージェント向けの指示。作業前に必ず読むこと。
+AIエージェント向けの入口。作業前に必ず読むこと。
 
-- リポジトリ: lanberb-studio/ee-bbb（lanberbの個人Webサイト）
+## プロジェクト
+
+- lanberb の個人Webサイト（リポジトリ: lanberb-studio/ee-bbb）
 - 応答言語: 日本語
-- 設計メモ: Issue #1。決定事項はここに反映する
-- タスク管理: GitHub Project #5（Organization lanberb-studio）
+
+## 設計書
+
+| ドキュメント | 内容 |
+| --- | --- |
+| [docs/architecture-overview.md](docs/architecture-overview.md) | サイト構成・要件・技術構成・未決事項 |
 
 ## 作業別の必読ドキュメント
 
@@ -14,3 +20,4 @@ AIエージェント向けの指示。作業前に必ず読むこと。
 | 作業 | ドキュメント |
 | --- | --- |
 | Issueの作成・整理、Projectの操作 | [docs/github-issue-and-project-rules.md](docs/github-issue-and-project-rules.md) |
+| AGENTS.md・CLAUDE.md・`docs/` の作成・更新 | [docs/documentation-rules.md](docs/documentation-rules.md) |
