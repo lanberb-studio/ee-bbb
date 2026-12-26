@@ -10,7 +10,7 @@ description: "GitHub Issue の作成・整理と Project #5 の操作手順（Is
 - 1 Issue = 1 大項目。小さな作業ごとにIssueを作らない
 - 大項目内の論点・作業は、本文の `## 小項目（論点）` にチェックリストで書く
 - 大きさは1セッションで扱える程度。作業はIssueごとに新しいセッションで始める
-- 本文テンプレート: `.github/ISSUE_TEMPLATE/large-item.md`（コメントの指示に従って埋める）
+- 本文テンプレート: `.github/ISSUE_TEMPLATE/project-task.md`（コメントの指示に従って埋める）
 
 ## 2. 既存Issueと重複したとき
 

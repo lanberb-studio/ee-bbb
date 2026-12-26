@@ -1,6 +1,6 @@
 ---
-name: 大項目
-about: 1つの大項目を1 Issue として作る。論点・作業は小項目に書く
+name: Projectタスク
+about: Project #5 で管理するタスク。1つの大項目を1 Issue とし、論点・作業は小項目に書く
 title: ""
 labels: []
 ---
