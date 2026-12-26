@@ -1,6 +1,6 @@
 # ドキュメント運用ルール
 
-対象: `AGENTS.md`、`CLAUDE.md`、`docs/` 配下のドキュメントの作成・更新。
+対象: `AGENTS.md`、`CLAUDE.md`、`docs/`、`.agents/rules/` の作成・更新。
 
 ## AGENTS.md
 
@@ -8,21 +8,26 @@
 - 書くもの:
   - プロジェクトの概要（数行）
   - 清書された設計書へのリンク
-  - 作業別の必読ドキュメントの表
+  - 作業別の必読ルール（`.agents/rules/`）の表
 - 書かないもの:
   - 詳細な内容（`docs/` に書いてリンクする）
   - 設計メモ・議論中の内容へのリンク（Issue #1 など）
-- `docs/` のドキュメントを追加・改名・削除したら、AGENTS.md のリンクと表を更新する
+- `docs/` の設計書・`.agents/rules/` のルールを追加・改名・削除したら、AGENTS.md のリンクと表を更新する
 
 ## CLAUDE.md
 
 - 中身は `@AGENTS.md` の1行のみ。内容を書かない
 - 理由: Claude Code は CLAUDE.md が無いときだけ AGENTS.md を読む。CLAUDE.md から読み込ませ、どのバージョンでも AGENTS.md を読ませる
 
-## docs/
+## 置き場所
+
+- `docs/`: 設計書
+- `.agents/rules/`: エージェントが従うルール（作業手順・運用ルール）
+
+## ファイルの分け方
 
 - 内容はドキュメント単位でファイルを分ける。1ファイルに項目を足し続けない
-- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `github-issue-and-project-rules.md`）
+- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `.agents/rules/github-issue-and-project-rules.md`）
 - 設計書は清書。決定事項のみ書く。議論・未決事項はIssueで扱い、設計書からはIssue番号で参照する
 - `docs/blog/` は記事データの置き場で、このルールの対象外
 

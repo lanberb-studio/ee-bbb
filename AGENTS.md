@@ -13,11 +13,11 @@ AIエージェント向けの入口。作業前に必ず読むこと。
 | --- | --- |
 | [docs/architecture-overview.md](docs/architecture-overview.md) | サイト構成・要件・技術構成・未決事項 |
 
-## 作業別の必読ドキュメント
+## 作業別の必読ルール
 
 該当する作業の前に必ず読むこと。
 
-| 作業 | ドキュメント |
+| 作業 | ルール |
 | --- | --- |
-| Issueの作成・整理、Projectの操作 | [docs/github-issue-and-project-rules.md](docs/github-issue-and-project-rules.md) |
-| AGENTS.md・CLAUDE.md・`docs/` の作成・更新 | [docs/documentation-rules.md](docs/documentation-rules.md) |
+| Issueの作成・整理、Projectの操作 | [.agents/rules/github-issue-and-project-rules.md](.agents/rules/github-issue-and-project-rules.md) |
+| AGENTS.md・CLAUDE.md・`docs/`・`.agents/rules/` の作成・更新 | [.agents/rules/documentation-rules.md](.agents/rules/documentation-rules.md) |
