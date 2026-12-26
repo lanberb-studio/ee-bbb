@@ -1,13 +1,13 @@
 ---
-name: github-pr
-description: "Pull Request のタイトル・本文・マージの扱い。PR を作成・更新するときに従う"
+name: github-pull-request
+description: "Pull Request のタイトル・本文テンプレート・マージの扱い。Pull Request を作成・更新するときに使う"
 ---
 
 # Pull Request ルール
 
 ## タイトル
 
-- コミットメッセージと同じ形式: `<type>: <概要>`（`.claude/rules/github-commit.md`）
+- コミットメッセージと同じ形式: `<type>: <概要>`（`.claude/skills/github-commit/SKILL.md`）
 - 複数の type を含む場合は、主目的の type を使う
 
 ## 本文

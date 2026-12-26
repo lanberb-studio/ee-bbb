@@ -31,7 +31,7 @@ paths:
 ## ファイルの分け方
 
 - 内容はドキュメント単位でファイルを分ける。1ファイルに項目を足し続けない
-- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `.claude/rules/github-issue-and-project-rules.md`）
+- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case。略語を使わない（`.claude/rules/naming-convention.md`）
 
 ## 書き方
 

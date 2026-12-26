@@ -15,7 +15,11 @@ description: "ファイル・ディレクトリ・コード識別子・ブラン
 | その他の TS モジュール | camelCase | `apiRouter.ts` |
 | ディレクトリ | kebab-case（コンポーネント単位のディレクトリは PascalCase） | `features/blog/`、`unit/Button/` |
 | 画像等のアセット | snake_case | `arrow_left.svg` |
-| ドキュメント・ルール・スキル | kebab-case の英語。コンテキストが無くても内容が推測できる名前 | `naming-convention.md` |
+| ドキュメント・ルール・スキル | kebab-case の英語。コンテキストが無くても内容が推測できる名前 | `naming-convention.md`、`github-pull-request/` |
+
+## 共通
+
+- 略語を使わない（例: `pr` ではなく `pull-request`、`btn` ではなく `button`）。広く定着した語（`id`、`url`、`api`、`html`、`css` 等）は可
 
 ## コード識別子
 
@@ -28,7 +32,7 @@ description: "ファイル・ディレクトリ・コード識別子・ブラン
 
 ## ブランチ
 
-- 形式: `<type>/<Issue番号>-<kebab-case の概要>`（`<type>` は `.claude/rules/github-commit.md` と同じ）
+- 形式: `<type>/<Issue番号>-<kebab-case の概要>`（`<type>` は `.claude/skills/github-commit/SKILL.md` と同じ）
 - 例: `feat/27-ssr-entry`
 - Issue が無い場合は `<type>/<概要>`
 - Claude Code のクラウド環境など、ブランチ名が指定される環境ではその指定に従う
