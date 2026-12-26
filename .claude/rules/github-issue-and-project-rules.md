@@ -1,5 +1,6 @@
 ---
-description: "GitHub Issue の作成・整理と Project #5 の操作ルール（Issueの単位、重複時の削除、ラベル、Status、設計メモ #1 の更新）"
+name: github-issue-and-project-rules
+description: "GitHub Issue の作成・整理と Project #5 の操作ルール（Issueの単位、重複時の削除、ラベル、Status、設計メモ #1 の更新）。Issue・Project を扱うときに従う"
 ---
 
 # GitHub Issue / Project 運用ルール

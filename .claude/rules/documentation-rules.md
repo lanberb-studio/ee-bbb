@@ -1,25 +1,26 @@
 ---
-description: "AGENTS.md・CLAUDE.md・docs/ の作成・更新ルールと、全ドキュメント共通の書き方。ルール・スキルの作り方は rules-and-skills-authoring-rules.md"
+name: documentation-rules
+description: "CLAUDE.md・docs/ の作成・更新ルールと、CLAUDE.md・docs/・ルール・スキル共通の書き方。ルール・スキル固有の作り方は rules-and-skills-authoring-rules.md"
+paths:
+  - "CLAUDE.md"
+  - "docs/**/*.md"
+  - ".claude/rules/**/*.md"
+  - ".claude/skills/**/*.md"
 ---
 
 # ドキュメント運用ルール
 
-## AGENTS.md
+## CLAUDE.md
 
-- 役割: コンテキストを持たないAIエージェントが、アーキテクチャをキャッチアップする入口
+- 役割: コンテキストを持たない Claude Code が、アーキテクチャをキャッチアップする入口
 - 書くもの:
   - プロジェクトの概要（数行）
   - 清書された設計書へのリンク
-  - 作業別の必読ルールの表
 - 書かないもの:
   - 詳細な内容（`docs/` に書いてリンクする）
   - 設計メモ・議論中の内容へのリンク（Issue #1 など）
-- `docs/` の設計書を追加・改名・削除したら、AGENTS.md のリンクを更新する
-
-## CLAUDE.md
-
-- 中身は `@AGENTS.md` の1行のみ。内容を書かない
-- 理由: Claude Code は CLAUDE.md が無いときだけ AGENTS.md を読む。CLAUDE.md から読み込ませ、どのバージョンでも AGENTS.md を読ませる
+  - ルールの本文（`.claude/rules/` に書く）
+- `docs/` の設計書を追加・改名・削除したら、CLAUDE.md のリンクを更新する
 
 ## docs/
 
@@ -30,12 +31,12 @@ description: "AGENTS.md・CLAUDE.md・docs/ の作成・更新ルールと、全
 ## ファイルの分け方
 
 - 内容はドキュメント単位でファイルを分ける。1ファイルに項目を足し続けない
-- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `.agents/rules/github-issue-and-project-rules.md`）
+- ファイル名: コンテキストが無くても内容が推測できる英語の kebab-case（例: `.claude/rules/github-issue-and-project-rules.md`）
 
 ## 書き方
 
 - AIが読みやすい形にする:
-  - 冒頭に対象を1行で書く（`docs/` は `対象: ...` の行、ルールは frontmatter の `description`）
+  - 冒頭に対象を1行で書く（`docs/` は `対象: ...` の行、ルール・スキルは frontmatter の `description`）
   - 前置きや冗長な日本語表現を使わない
   - 箇条書き・表を使う。順序が意味を持つ手順は番号付きリストにする
   - 完全一致が必要な文字列（ファイル名・ラベル名・Status名等）はコード表記にする
