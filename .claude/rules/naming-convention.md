@@ -24,11 +24,16 @@ description: "ファイル・ディレクトリ・コード識別子の命名規
 - 上記を満たした上で、視覚的な簡潔さを意識する
 - 形式は lower kebab-case
 
-### `src/`（`src/assets/` を除く）
+### `src/`（`src/components/`・`src/assets/` を除く）
 
 - ディレクトリ名: 1語が望ましい
   - 2語以上になる場合は、ディレクトリの責務が大きすぎる可能性がある。作業を止めて作業者に確認する
 - ファイル名: lowerCamelCase（例: `apiRouter.ts`、`useTheme.ts`）
+
+### `src/components/`（コンポーネント）
+
+- ディレクトリ名: 1語が望ましい。機能名（ドメイン名）を使う
+  - 2語以上になる場合は、作業を止めて作業者に確認する
 - コンポーネントのファイル名・コンポーネント名: UpperCamelCase
   - 形式: `<ドメイン名><UI名>`（例: `BlogList.tsx`）
   - ドメイン名: 機能名。コンポーネントを格納しているディレクトリ名を使う
@@ -40,6 +45,7 @@ description: "ファイル・ディレクトリ・コード識別子の命名規
     - アイコン: `Icon`
   - 同じドメイン内で同じUIのコンポーネントが複数必要な場合は、ドメイン名とUI名の間に識別する語を入れる（例: `BlogTagList.tsx`、`BlogArticleList.tsx`）
 - CSS Modules: 対応するコンポーネントと同名 + `.module.css`（例: `BlogList.module.css`）
+- コンポーネント以外のファイル: lowerCamelCase
 
 ### `src/assets/`（静的アセット）
 
