@@ -35,7 +35,7 @@ description: "GitHub Issue や Project を作成・整理・操作するとき�
 
 - Auto-add は無効。Issueを作ったら手動で Project #5 に追加する
 - Status: `Backlog` / `In progress` / `Done`。新規は `Backlog`
-- #1（設計メモ）はProjectに追加しない
+- `documentation` ラベルのIssueはProjectに追加しない
 
 ## 5. 設計メモ #1 の更新
 
