@@ -4,7 +4,7 @@
 
 ## `Meta` 部品
 
-- `title` と `meta` のタグは、`Meta`（`src/app/components/Meta.tsx`）だけが書く
+- `title` と `meta` のタグは、`Meta`（`src/app/ui/Meta.tsx`）だけが書く
 - 各ページが `Meta` を1つ置き、題名・説明・画像をpropsで渡す
 - 渡されなかった項目には、`Meta` が持つサイト共通の初期値を使う
 - React 19がタグを `<head>` に移す。追加のライブラリは使わない

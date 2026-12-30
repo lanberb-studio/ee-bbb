@@ -17,12 +17,12 @@ src/
 │   ├── api/              データごとのAPI。サーバー専用
 │   └── canvas/           描画エンジン。Reactを知らず、外を読み込まない
 ├── pages/          ページごと
-│   ├── blogList/         ページ本体と loader.ts は直下。ほかは components/・hooks/・utils/
+│   ├── blogList/         ページ本体と loader.ts は直下。ほかは modules/・hooks/・utils/
 │   └── error/            エラーページ
 ├── app/            アプリ全体で使うもの
 │   ├── App.tsx           全ページ共通の外枠
 │   ├── global.css
-│   ├── components/       共通の部品。CSSも同じ場所
+│   ├── ui/               共通の部品。CSSも同じ場所
 │   ├── hooks/            フックと、共有する値のContext
 │   └── utils/            言語・テーマのCookieの読み書きと初回の判定など
 └── assets/         画像、アイコン、日英の辞書
