@@ -4,11 +4,19 @@ import type { FC } from "react";
  * SVGを <use/> もしくは CSS で使用するために事前にHTMLに組み込んでおく。
  * Cloudflare上でSSRされ、クライアントでは再計算されないのでXSSの心配はない。
  */
-const ICON_MODULES = import.meta.glob("../../assets/images/icons/*.svg", { query: "?raw", eager: true });
-const FILTER_MODULES = import.meta.glob("../../assets/filters/*.svg", { query: "?raw", eager: true });
+const ICON_MODULES = import.meta.glob<string>("../../assets/images/icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const FILTER_MODULES = import.meta.glob<string>("../../assets/filters/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
-const ICONS = Object.values(ICON_MODULES).map((module) => (module as { default: string }).default);
-const FILTERS = Object.values(FILTER_MODULES).map((module) => (module as { default: string }).default);
+const ICONS = Object.values(ICON_MODULES);
+const FILTERS = Object.values(FILTER_MODULES);
 
 export const SvgResourceArea: FC = () => {
   return (

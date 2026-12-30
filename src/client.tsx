@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { ErrorBoundary } from "./app/components/ErrorBoundary";
 import { GlobalCanvasProvider } from "./app/hooks/useGlobalCanvas";
 import { ThemeStateProvider } from "./app/hooks/useTheme";

@@ -124,7 +124,7 @@ export const createRenders = (context: CanvasRenderingContext2D) => {
               scale: 1,
               opacity: 1,
               duration: 320,
-              delay: (_, index: number) => (800 / state.images.length) * index,
+              delay: (_: unknown, index = 0) => (800 / state.images.length) * index,
               ease: "inOut(1.6)",
             },
             200,
@@ -135,8 +135,8 @@ export const createRenders = (context: CanvasRenderingContext2D) => {
             ease: "inBack(0.6)",
           })
           .add(state.images, {
-            x: (_: unknown, index: number) => state.images[index].x,
-            y: (_: unknown, index: number) => state.images[index].y,
+            x: (_: unknown, index = 0) => state.images[index].x,
+            y: (_: unknown, index = 0) => state.images[index].y,
             scale: 1,
             duration: 640,
             ease: "outBack(0.68)",

@@ -1,6 +1,6 @@
 import { Global } from "@emotion/react";
 import type { FC } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import { Canvas } from "../../../app/components/Canvas";
 import { FootprintModal } from "../../../app/components/FootprintModal";
 import { Navigation } from "../../../app/components/Navigation";

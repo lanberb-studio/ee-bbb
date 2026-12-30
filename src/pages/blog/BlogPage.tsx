@@ -1,16 +1,16 @@
-import type { FC } from "react";
-import Markdown from "react-markdown";
+import type { ComponentType, FC, PropsWithChildren } from "react";
 import { Stack } from "../../app/components/Stack";
 import { Text } from "../../app/components/Text";
 
 interface Props {
-  content: string;
+  /** MDXから読み込んだ記事本文 */
+  content: ComponentType<{ components: Record<string, ComponentType<PropsWithChildren>> }>;
 }
 
-export const BlogPage: FC<Props> = ({ content }) => {
+export const BlogPage: FC<Props> = ({ content: Content }) => {
   return (
     <Stack mx="auto" maxWidth={960} mt={160}>
-      <Markdown
+      <Content
         components={{
           h1: ({ children }) => (
             <Text as="h1" ff="Zen Old Mincho" fw={400} fz={32} lh="140%">
@@ -24,9 +24,7 @@ export const BlogPage: FC<Props> = ({ content }) => {
           h6: ({ children }) => <Text as="h6">{children}</Text>,
           p: ({ children }) => <Text as="p">{children}</Text>,
         }}
-      >
-        {content}
-      </Markdown>
+      />
     </Stack>
   );
 };

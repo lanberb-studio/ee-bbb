@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { type CSSProperties, type FC, useCallback } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { MediaQuery } from "../../components/styles/media";
 import {
   GLOBAL_TRANSITION_DURATION,

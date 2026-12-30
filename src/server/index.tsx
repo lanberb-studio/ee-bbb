@@ -1,5 +1,5 @@
 import { renderToReadableStream } from "react-dom/server";
-import { StaticRouter } from "react-router-dom";
+import { StaticRouter } from "react-router";
 import { GlobalCanvasProvider } from "../app/hooks/useGlobalCanvas";
 import { ThemeStateProvider } from "../app/hooks/useTheme";
 import { App } from "../components/features/app/App";
