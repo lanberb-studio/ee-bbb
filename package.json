@@ -9,6 +9,7 @@
     "preview": "vite build && vite preview",
     "deploy": "vite build && wrangler deploy",
     "format": "biome check --write ./src",
+    "lint": "biome ci ./src",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.server.json",
     "test": "vitest run",
     "cf-typegen": "wrangler types"
