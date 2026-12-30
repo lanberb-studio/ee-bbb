@@ -11,7 +11,7 @@ export const useDataFetch = <T>(url: string): { data: T | null; error: Error | n
       if (!isCancelled) {
         try {
           const response = await fetch(url);
-          const data = await response.json();
+          const data: T = await response.json();
           setData(data);
         } catch (error) {
           setError(error as Error);
