@@ -1,6 +1,6 @@
 import { Global } from "@emotion/react";
 import type { FC } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import { createGlobalStyles } from "../../styles/globalStyles";
 import { Page as BlogPage } from "../blog/Page";
 import { Page as TopPage } from "../top/Page";

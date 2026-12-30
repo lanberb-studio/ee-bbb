@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import type { FC, PropsWithChildren } from "react";
-import { Link as InternalLink } from "react-router-dom";
+import { Link as InternalLink } from "react-router";
 import {
   type BaseProps,
   base,
