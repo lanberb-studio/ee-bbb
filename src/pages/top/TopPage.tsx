@@ -1,0 +1,157 @@
+import { type FC, useCallback, useEffect } from "react";
+import { PageLayout } from "../../app/components/PageLayout";
+import { useGlobalCanvas } from "../../app/hooks/useGlobalCanvas";
+import { useGlobalStore } from "../../app/hooks/useGlobalStore";
+import { useInertia } from "../../app/hooks/useInertia";
+import { useListImages } from "../../app/hooks/useListImages";
+import { useTheme } from "../../app/hooks/useTheme";
+import EarthLogoStickerImage from "../../assets/images/stickers/earth-logo.png";
+import ExpandChromStickerImage from "../../assets/images/stickers/expand-chrom.png";
+import RotateTextStickerImage from "../../assets/images/stickers/rotate-text.png";
+import StarLikeStickerImage from "../../assets/images/stickers/star-like.png";
+import StreetPaintStickerImage from "../../assets/images/stickers/street-paint.png";
+import { getMobileFullWidthWithMargin, getSurfaceColor, isMobile } from "../../canvas/utils";
+import { TopNavigation } from "./components/TopNavigation";
+
+const STICKER_SETTING_LIST = [
+  {
+    imageUrl: ExpandChromStickerImage,
+    width: getMobileFullWidthWithMargin(640, 16),
+  },
+  {
+    imageUrl: EarthLogoStickerImage,
+    width: 400,
+  },
+  {
+    imageUrl: StarLikeStickerImage,
+    width: 320,
+  },
+  {
+    imageUrl: RotateTextStickerImage,
+    width: 320,
+  },
+  {
+    imageUrl: StreetPaintStickerImage,
+    width: 480,
+  },
+];
+
+export const TopPage: FC = () => {
+  const themeState = useTheme();
+  const globalStore = useGlobalStore();
+  const { movement, engine, isDragging, update } = useGlobalCanvas();
+  const images = useListImages(STICKER_SETTING_LIST);
+
+  const { setInertiaVelocity, startInertia, stopInertia } = useInertia();
+
+  /**
+   * マウスイベントアニメーション
+   */
+  const handleOnPointerMove = useCallback(
+    (event: PointerEvent) => {
+      if (themeState == null || engine == null || isDragging === false) {
+        return;
+      }
+      setInertiaVelocity(event.movementX, event.movementY);
+      engine.render.pointermove(
+        getSurfaceColor("backgroundGrid", themeState),
+        getSurfaceColor("primaryInversed", themeState),
+        movement.x,
+        movement.y,
+      );
+    },
+    [engine, themeState, movement, isDragging, setInertiaVelocity],
+  );
+  const handleOnPointerUp = useCallback(() => {
+    if (themeState == null) {
+      return;
+    }
+    startInertia((x, y) => {
+      update(movement.x + x, movement.y + y);
+      engine?.render.pointermove(
+        getSurfaceColor("backgroundGrid", themeState),
+        getSurfaceColor("primaryInversed", themeState),
+        movement.x,
+        movement.y,
+      );
+    });
+  }, [startInertia, engine, themeState, movement.y, movement.x, update]);
+  const handleOnPointerDown = useCallback(() => {
+    setInertiaVelocity(0, 0);
+    stopInertia();
+  }, [stopInertia, setInertiaVelocity]);
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    window.addEventListener("pointermove", handleOnPointerMove);
+    window.addEventListener("pointerout", handleOnPointerUp);
+    window.addEventListener("pointerup", handleOnPointerUp);
+    window.addEventListener("pointerdown", handleOnPointerDown);
+
+    return () => {
+      window.removeEventListener("pointermove", handleOnPointerMove);
+      window.removeEventListener("pointerout", handleOnPointerUp);
+      window.removeEventListener("pointerup", handleOnPointerUp);
+      window.removeEventListener("pointerdown", handleOnPointerDown);
+    };
+  }, [handleOnPointerMove, handleOnPointerUp, handleOnPointerDown]);
+
+  /**
+   * オープニングアニメーション
+   */
+  const handleOnOpeningAnimationComplete = useCallback(() => {
+    globalStore.setIsGrabbable(true);
+    globalStore.setIsEndedOpeningAnimation();
+  }, [globalStore.setIsGrabbable, globalStore.setIsEndedOpeningAnimation]);
+  useEffect(() => {
+    if (themeState == null || engine == null || images.length === 0) {
+      return;
+    }
+    const [
+      expandChromStickerImage,
+      earthLogoStickerImage,
+      starLikeStickerImage,
+      rotateTextStickerImage,
+      streetPaintStickerImage,
+    ] = images;
+    engine.render.clear();
+    engine.setter.addOpeningAnimationImage({
+      image: expandChromStickerImage.image,
+      x: 0,
+      y: isMobile() ? 0 : -20,
+    });
+    engine.setter.addOpeningAnimationImage({
+      image: earthLogoStickerImage.image,
+      x: 240,
+      y: -560,
+    });
+    engine.setter.addOpeningAnimationImage({
+      image: starLikeStickerImage.image,
+      x: 600,
+      y: 200,
+    });
+    engine.setter.addOpeningAnimationImage({
+      image: rotateTextStickerImage.image,
+      x: -240,
+      y: 560,
+    });
+    engine.setter.addOpeningAnimationImage({
+      image: streetPaintStickerImage.image,
+      x: -600,
+      y: -200,
+    });
+    engine.render.opening(
+      getSurfaceColor("backgroundGrid", themeState),
+      getSurfaceColor("primaryInversed", themeState),
+      handleOnOpeningAnimationComplete,
+    );
+  }, [themeState, images, engine, handleOnOpeningAnimationComplete]);
+
+  return (
+    <PageLayout title="EE-BBB.©">
+      <TopNavigation />
+    </PageLayout>
+  );
+};
