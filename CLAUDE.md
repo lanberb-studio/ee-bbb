@@ -11,7 +11,7 @@ Claude Code 向けの入口。
 
 最初に [概要](docs/overview.md) を読む。ほかは該当する作業の前に読む。
 
-- [技術構成](docs/technology.md)
+- [パッケージ](docs/packages.md)
 - [配信](docs/delivery.md)
 - [データの流れ](docs/data-flow.md)
 - [コンポーネント](docs/component.md)

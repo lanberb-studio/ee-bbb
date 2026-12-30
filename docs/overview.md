@@ -79,7 +79,7 @@ flowchart TB
 
 | ファイル | 内容 |
 | --- | --- |
-| [technology.md](technology.md) | 使う技術と依存パッケージ |
+| [packages.md](packages.md) | 使うパッケージとサービス、依存の方針 |
 | [delivery.md](delivery.md) | HTML・画像・JS・CSSの配信とキャッシュ |
 | [data-flow.md](data-flow.md) | データの取得、言語・テーマ、状態の置き場所 |
 | [component.md](component.md) | コンポーネントの分け方とスタイル |
