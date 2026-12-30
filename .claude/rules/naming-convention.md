@@ -28,17 +28,19 @@ description: "ファイル・ディレクトリ・コードに名前を付ける
 
 - ディレクトリ名: 1語が望ましい
   - 2語以上になる場合は、ディレクトリの責務が大きすぎる可能性がある。作業を止めて作業者に確認する
-- ファイル名: lowerCamelCase（例: `apiRouter.ts`、`useTheme.ts`）
+  - `src/pages/` 直下は例外。役割が明確に分かる最小限の語数にし、lowerCamelCase で書く。同じドメインのページは1語目をそろえる（例: `blog`、`blogList`）
+- `.tsx` ファイル（コンポーネント）: UpperCamelCase（例: `App.tsx`）。`src/core/` の `renderer.tsx`・`client.tsx` は lowerCamelCase
+- 上記以外のファイル名: lowerCamelCase（例: `apiRouter.ts`、`useTheme.ts`）
 
 ### `**/components/`（コンポーネント）
 
 階層を問わず、`components` という名前のディレクトリ配下すべてに適用する。
 
-- ディレクトリ名: 1語が望ましい。機能名（ドメイン名）を使う
+- ディレクトリ名（`components/` の中を分ける場合）: 1語が望ましい。機能名（ドメイン名）を使う
   - 2語以上になる場合は、作業を止めて作業者に確認する
 - `.tsx` ファイル（コンポーネント）: ファイル名・コンポーネント名を UpperCamelCase にする
-  - 形式: `<ドメイン名><UI名>`（例: `BlogList.tsx`）
-  - ドメイン名: 機能名。コンポーネントを格納しているディレクトリ名を使う
+  - `src/pages/` の中: `<ドメイン名><UI名>`（例: `BlogList.tsx`）。ドメイン名にはページ名を使う
+  - `src/app/` の中: ドメイン名を付けず、汎用的な名前にする（例: `Button.tsx`）。1語に限らない
   - UI名: 広く知られたUIコンポーネント名を、機能全体で共通の語として使う
     - 一覧: `List`
     - 一覧の1行・1アイテム: `Item`
