@@ -1,6 +1,6 @@
 # アーキテクチャの概要
 
-対象: サイト全体の構成と、`docs/architecture/` の各ADRへの入口
+対象: サイト全体の構成と、各設計書への入口
 
 ## 構成
 
@@ -75,9 +75,9 @@ flowchart TB
 | `/works/:slug` | 実績の詳細 |
 | `/gallery` | ギャラリー |
 
-## ADR一覧
+## 設計書一覧
 
-| ファイル | 決めたこと |
+| ファイル | 内容 |
 | --- | --- |
 | [technology.md](technology.md) | 使う技術と依存パッケージ |
 | [delivery.md](delivery.md) | HTML・画像・JS・CSSの配信とキャッシュ |

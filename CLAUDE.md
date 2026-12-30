@@ -11,12 +11,12 @@ Claude Code 向けの入口。
 
 最初に [概要](docs/architecture/overview.md) を読む。ほかは該当する作業の前に読む。
 
-- [技術選定](docs/architecture/technology.md)
-- [配信方法](docs/architecture/delivery.md)
+- [技術構成](docs/architecture/technology.md)
+- [配信](docs/architecture/delivery.md)
 - [データの流れ](docs/architecture/data-flow.md)
-- [コンポーネント設計](docs/architecture/component.md)
-- [ディレクトリ設計](docs/architecture/directory.md)
-- [エラーの扱い](docs/architecture/error.md)
+- [コンポーネント](docs/architecture/component.md)
+- [ディレクトリ](docs/architecture/directory.md)
+- [エラー](docs/architecture/error.md)
 - [タイトルとOGP](docs/architecture/metadata.md)
 - [テスト](docs/architecture/test.md)
 
