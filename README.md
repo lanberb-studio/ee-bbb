@@ -7,7 +7,7 @@ npm run dev
 npm run deploy
 ```
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+Workerの設定（`cloudflare.config.ts`）から型を作り直す:
 
 ```txt
 npm run cf-typegen

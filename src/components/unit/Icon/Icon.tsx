@@ -1,15 +1,7 @@
 import type { FC, SVGProps } from "react";
 
 export type IconName =
-  | "modeLight"
-  | "modeDark"
-  | "footprint"
-  | "close"
-  | "home"
-  | "arrowRight"
-  | "arrowLeft"
-  | "arrowTop"
-  | "arrowBottom";
+  "modeLight" | "modeDark" | "footprint" | "close" | "home" | "arrowRight" | "arrowLeft" | "arrowTop" | "arrowBottom";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "color"> {
   name: IconName;

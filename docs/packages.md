@@ -29,6 +29,7 @@
 | 領域 | 技術 | 用途と使い方 |
 | --- | --- | --- |
 | ビルド | Vite（`@cloudflare/vite-plugin`） | 開発サーバーも本番と同じWorkersの実行環境で動く |
+| Workerの設定・デプロイ | cf | 設定は `cloudflare.config.ts`。Wranglerは使わない |
 | テスト | Vitest | `.ts` のロジック |
 | コンポーネントの確認 | Storybook、Playwright | 動かした様子を録画し、Pull Requestに添付する |
 | 言語・整形・パッケージ管理 | TypeScript、Biome、pnpm | |
