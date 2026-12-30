@@ -9,16 +9,16 @@ Claude Code 向けの入口。
 
 ## 設計書
 
-最初に [概要](docs/architecture/overview.md) を読む。ほかは該当する作業の前に読む。
+最初に [概要](docs/overview.md) を読む。ほかは該当する作業の前に読む。
 
-- [技術構成](docs/architecture/technology.md)
-- [配信](docs/architecture/delivery.md)
-- [データの流れ](docs/architecture/data-flow.md)
-- [コンポーネント](docs/architecture/component.md)
-- [ディレクトリ](docs/architecture/directory.md)
-- [エラー](docs/architecture/error.md)
-- [タイトルとOGP](docs/architecture/metadata.md)
-- [テスト](docs/architecture/test.md)
+- [技術構成](docs/technology.md)
+- [配信](docs/delivery.md)
+- [データの流れ](docs/data-flow.md)
+- [コンポーネント](docs/component.md)
+- [ディレクトリ](docs/directory.md)
+- [エラー](docs/error.md)
+- [タイトルとOGP](docs/metadata.md)
+- [テスト](docs/test.md)
 
 ## ルール
 
