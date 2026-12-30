@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | ビルド | Vite（`@cloudflare/vite-plugin`） | 開発サーバーも本番と同じWorkersの実行環境で動く |
 | Workerの設定・デプロイ | cf | 設定は `cloudflare.config.ts`。Wranglerは使わない |
-| テスト | Vitest、happy-dom | `.ts` のロジック。happy-domはフックのテストでブラウザの代わりに使う |
+| テスト | Vitest | `.ts` のロジック |
 | コンポーネントの確認 | Storybook、Playwright | 動かした様子を録画し、Pull Requestに添付する |
 | 言語・整形・パッケージ管理 | TypeScript、Biome、pnpm | |
 

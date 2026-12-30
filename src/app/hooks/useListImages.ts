@@ -31,7 +31,7 @@ export const useListImages = (request: Request) => {
         const images = await Promise.all(request.map(({ imageUrl, width }) => loadImageAsync({ imageUrl, width })));
         setData(images);
       } catch (error) {
-        console.error("Failed to load images", error);
+        throw new Error("Failed to load images", { cause: error });
       }
     })();
   }, [request.map]);

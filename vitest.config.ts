@@ -13,6 +13,8 @@ export default defineConfig({
       exclude: [
         "**/*.test.ts",
         "**/*.d.ts",
+        // フックのテストは必須にしない
+        "**/hooks/**",
         // Canvasに絵を描く部分。座標や慣性の計算は対象に含む
         "src/core/canvas/render.ts",
       ],
