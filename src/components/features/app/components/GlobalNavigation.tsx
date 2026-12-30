@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { type CSSProperties, type FC, useCallback } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { useTheme } from "../../../../hooks/useTheme";
 import { SegmentControl } from "../../../shared/SegmentControl";
 import { MediaQuery } from "../../../styles/media";

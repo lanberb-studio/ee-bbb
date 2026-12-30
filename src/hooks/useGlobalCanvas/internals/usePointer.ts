@@ -35,13 +35,16 @@ export const usePointer = (el: HTMLElement | null): State => {
       movement.x += e.movementX;
       movement.y += e.movementY;
     },
-    [isDragging],
+    [isDragging, movement],
   );
 
-  const update = useCallback((x: number, y: number) => {
-    movement.x = x;
-    movement.y = y;
-  }, []);
+  const update = useCallback(
+    (x: number, y: number) => {
+      movement.x = x;
+      movement.y = y;
+    },
+    [movement],
+  );
 
   useEffect(() => {
     el?.addEventListener("pointerout", handlePointerUp);
