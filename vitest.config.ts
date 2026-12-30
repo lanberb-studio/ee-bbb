@@ -1,0 +1,22 @@
+import { defineConfig } from "vitest/config";
+
+// WorkersとReactのプラグインを読み込まないよう、vite.config.ts とは分ける
+export default defineConfig({
+  test: {
+    include: ["src/**/*.test.ts"],
+    // 新しいディレクトリへの移行（#31・#37）でテストが入るまで、0件でも成功させる
+    passWithNoTests: true,
+    coverage: {
+      enabled: true,
+      provider: "v8",
+      include: ["src/{core,pages,app}/**/*.ts"],
+      exclude: [
+        "**/*.test.ts",
+        "**/*.d.ts",
+        // Canvasに絵を描く部分。座標や慣性の計算は対象に含む
+        "src/core/canvas/render.ts",
+      ],
+      thresholds: { 100: true },
+    },
+  },
+});
