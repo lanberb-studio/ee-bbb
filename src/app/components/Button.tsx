@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import type { ButtonHTMLAttributes, FC, ReactNode } from "react";
 import { type ButtonProps, button } from "../../components/styles/mixins";
 
-const BaseButton = styled.button<ButtonProps>`
+const _Button = styled.button<ButtonProps>`
   ${button}
 `;
 
@@ -17,10 +17,10 @@ interface Props extends ButtonProps {
 
 export const Button: FC<Props> = ({ children, startIcon, endIcon, type, onClick, ...rest }) => {
   return (
-    <BaseButton {...rest} type={type} onClick={onClick}>
+    <_Button {...rest} type={type} onClick={onClick}>
       {startIcon}
       {children}
       {endIcon}
-    </BaseButton>
+    </_Button>
   );
 };

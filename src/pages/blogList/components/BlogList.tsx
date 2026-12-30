@@ -3,7 +3,7 @@ import type { FC } from "react";
 import { Text } from "../../../app/components/Text";
 import type { TypeListBlogResponse } from "../../../server/schema";
 
-const List = styled.ul`
+const _List = styled.ul`
   display: grid;
   grid-template-columns: repeat(3, 320px);
   grid-template-rows: 480px;
@@ -11,7 +11,7 @@ const List = styled.ul`
   width: fit-content;
 `;
 
-const Item = styled.li`
+const _Item = styled.li`
   width: 100%;
   height: 100%;
   border: 0.25px solid black;
@@ -26,16 +26,16 @@ type Props = {
 
 export const BlogList: FC<Props> = ({ blogs }) => {
   return (
-    <List>
+    <_List>
       {blogs.map((blog) => {
         return (
-          <Item key={blog.id}>
+          <_Item key={blog.id}>
             <Text as="h3" ff="Zen Old Mincho" fw="lighter" fz={12}>
               {blog.title}
             </Text>
-          </Item>
+          </_Item>
         );
       })}
-    </List>
+    </_List>
   );
 };

@@ -12,7 +12,7 @@ const GRABBABLE_STYLE = css`
   }
 `;
 
-const CanvasElement = styled.canvas<BaseProps & { isGrabbable: boolean }>`
+const _Canvas = styled.canvas<BaseProps & { isGrabbable: boolean }>`
   ${base}
   ${({ isGrabbable = false }) => isGrabbable && GRABBABLE_STYLE}
 `;
@@ -22,7 +22,7 @@ export const Canvas: FC = () => {
   const globalStore = useGlobalStore();
 
   return (
-    <CanvasElement
+    <_Canvas
       ref={canvasRef}
       isGrabbable={globalStore.isGrabbable}
       position="fixed"

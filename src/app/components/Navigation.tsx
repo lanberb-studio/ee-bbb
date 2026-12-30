@@ -28,14 +28,14 @@ const NAVIGATION_KEYS: (keyof typeof ROUTES)[] = ["top", "blog"];
 const NAVIGATION_CELL_WIDTH_PC = 84;
 const NAVIGATION_CELL_WIDTH_SP = 72;
 
-const NavigationTransitionItem = styled(Box)<TransitionProps>`
+const _NavigationTransitionItem = styled(Box)<TransitionProps>`
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.16);
   z-index: 9999;
 
   ${transition};
 `;
 
-const NavigationCell = styled(Link)`
+const _NavigationCell = styled(Link)`
   flex-grow: 1;
   transition: ${GLOBAL_TRANSITION_DURATION}ms;
   font-size: 14px;
@@ -53,7 +53,7 @@ const NavigationCell = styled(Link)`
   }
 `;
 
-const NavigationCellList = styled(Stack)`
+const _NavigationCellList = styled(Stack)`
   &::before {
     transition: ${GLOBAL_TRANSITION_DURATION}ms;
     display: block;
@@ -96,7 +96,7 @@ export const Navigation: FC = () => {
   })();
 
   return (
-    <NavigationTransitionItem
+    <_NavigationTransitionItem
       opacity={1}
       position="fixed"
       top={[
@@ -110,7 +110,7 @@ export const Navigation: FC = () => {
       mx="auto"
     >
       <Stack wrap="nowrap" b={1} bc="primaryInversed" radius={8} width="fit-content" backgroundColor="primaryInversed">
-        <NavigationCellList
+        <_NavigationCellList
           as="nav"
           position="relative"
           alignItems="center"
@@ -126,7 +126,7 @@ export const Navigation: FC = () => {
           {NAVIGATION_KEYS.map((key) => {
             const pathname = `/${key === "top" ? "" : key}`;
             return (
-              <NavigationCell
+              <_NavigationCell
                 key={key}
                 href={ROUTES[key]}
                 ta="center"
@@ -144,10 +144,10 @@ export const Navigation: FC = () => {
                 data-selected={pathname === location.pathname}
               >
                 {key}
-              </NavigationCell>
+              </_NavigationCell>
             );
           })}
-        </NavigationCellList>
+        </_NavigationCellList>
 
         <Stack alignItems="center" gap={24} px={24}>
           {/* <SegmentControl
@@ -164,6 +164,6 @@ export const Navigation: FC = () => {
           />
         </Stack>
       </Stack>
-    </NavigationTransitionItem>
+    </_NavigationTransitionItem>
   );
 };

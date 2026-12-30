@@ -14,7 +14,7 @@ const Item = styled(Stack)`
   }
 `;
 
-const HiddenInput = styled.input`
+const _HiddenInput = styled.input`
   width: 0;
   height: 0;
   opacity: 0;
@@ -57,7 +57,7 @@ export const SegmentControl: FC<Props> = ({ items, name, defaultKey, onSelect })
 
         return (
           <Item key={item.key} alignItems="center">
-            <HiddenInput type="radio" name={name} value={value} id={value} onInput={handleOnInput} />
+            <_HiddenInput type="radio" name={name} value={value} id={value} onInput={handleOnInput} />
             <Label as="label" isSelected={value === defaultKey} htmlFor={value} fz={14}>
               {item}
             </Label>

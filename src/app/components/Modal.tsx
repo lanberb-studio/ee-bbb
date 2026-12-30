@@ -5,7 +5,7 @@ import { MediaQuery } from "../../components/styles/media";
 import { GLOBAL_TRANSITION_DURATION } from "../../components/styles/mixins/transition";
 import { Stack } from "./Stack";
 
-const ModalDialog = styled.dialog`
+const _Dialog = styled.dialog`
   position: fixed;
   width: auto;
   min-width: 320px;
@@ -63,11 +63,11 @@ export const Modal: FC<Props & PropsWithChildren> = ({ children, isOpen, onReque
   }
 
   return createPortal(
-    <ModalDialog aria-modal="true" role="dialog" ref={dialogRef} onClick={onRequestClose} onClose={onRequestClose}>
+    <_Dialog aria-modal="true" role="dialog" ref={dialogRef} onClick={onRequestClose} onClose={onRequestClose}>
       <Stack direction="column" height="100%" backgroundColor="primary" radius={12} onClick={stopPropagation}>
         {children}
       </Stack>
-    </ModalDialog>,
+    </_Dialog>,
     document.body,
   );
 };
