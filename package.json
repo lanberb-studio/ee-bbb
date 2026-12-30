@@ -9,7 +9,9 @@
     "preview": "vite build && vite preview",
     "deploy": "vite build && cf deploy --prebuilt",
     "format": "biome check --write ./src",
-    "typecheck": "tsc --noEmit",
+    "lint": "biome ci ./src",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.server.json",
+    "test": "vitest run",
     "cf-typegen": "cf workers types --output worker-configuration.d.ts"
   },
   "dependencies": {
@@ -31,8 +33,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "cf": "^1.4.0",
     "typescript": "~7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
