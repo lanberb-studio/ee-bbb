@@ -27,7 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: 型チェック
         run: pnpm typecheck
-      - name: Biome
+      - name: リント
         run: pnpm lint
       - name: テスト
         run: pnpm test
