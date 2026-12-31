@@ -67,6 +67,6 @@ description: "ファイル・ディレクトリ・コードに名前を付ける
 
 - 変数・関数: lowerCamelCase（例: `listImages`）
 - コンポーネント・型・インターフェース: UpperCamelCase（例: `BlogList`、`ThemeMode`）
-  - ファイルの中だけで使うコンポーネントは対象外。先頭に `_` を付けた名前も使える（例: `_Button`）
+  - ファイルの中だけで使うコンポーネントは対象外
 - モジュール直下の定数: UPPER_SNAKE_CASE（例: `GLOBAL_TRANSITION_DURATION`）
 - boolean: `is` / `has` / `can` で始める（例: `isOpen`）
