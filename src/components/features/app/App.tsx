@@ -2,7 +2,7 @@ import { Global } from "@emotion/react";
 import type { FC } from "react";
 import { Route, Routes } from "react-router";
 import { Canvas } from "../../../app/components/Canvas";
-import { FootprintModal } from "../../../app/components/FootprintModal";
+import { FootprintModal } from "../../../app/components/footprint/FootprintModal";
 import { Navigation } from "../../../app/components/Navigation";
 import { SvgResourceArea } from "../../../app/components/SvgResourceArea";
 import { BlogListPage } from "../../../pages/blogList/BlogListPage";

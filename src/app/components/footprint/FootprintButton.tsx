@@ -1,8 +1,8 @@
 import { keyframes } from "@emotion/react";
 import styled from "@emotion/styled";
 import type { FC } from "react";
-import { Stack } from "./Stack";
-import { Text } from "./Text";
+import { Stack } from "../Stack";
+import { Text } from "../Text";
 
 const _Button = styled.button`
   display: flex;
