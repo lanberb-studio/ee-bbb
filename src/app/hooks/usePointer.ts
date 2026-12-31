@@ -9,7 +9,7 @@ type State = {
   update: (x: number, y: number) => void;
 };
 
-export const usePointer = (element: HTMLElement | null): State => {
+export const usePointer = (el: HTMLElement | null): State => {
   const [isDragging, setIsDragging] = useState(false);
   const { current: movement } = useRef<{
     x: number;
@@ -28,12 +28,12 @@ export const usePointer = (element: HTMLElement | null): State => {
   }, []);
 
   const handlePointerMove = useCallback(
-    (event: PointerEvent) => {
+    (e: PointerEvent) => {
       if (isDragging === false) {
         return;
       }
-      movement.x += event.movementX;
-      movement.y += event.movementY;
+      movement.x += e.movementX;
+      movement.y += e.movementY;
     },
     [isDragging, movement],
   );
@@ -47,18 +47,18 @@ export const usePointer = (element: HTMLElement | null): State => {
   );
 
   useEffect(() => {
-    element?.addEventListener("pointerout", handlePointerUp);
-    element?.addEventListener("pointerup", handlePointerUp);
-    element?.addEventListener("pointerdown", handlePointerDown);
-    element?.addEventListener("pointermove", handlePointerMove);
+    el?.addEventListener("pointerout", handlePointerUp);
+    el?.addEventListener("pointerup", handlePointerUp);
+    el?.addEventListener("pointerdown", handlePointerDown);
+    el?.addEventListener("pointermove", handlePointerMove);
 
     return () => {
-      element?.removeEventListener("pointerout", handlePointerUp);
-      element?.removeEventListener("pointerup", handlePointerUp);
-      element?.removeEventListener("pointerdown", handlePointerDown);
-      element?.removeEventListener("pointermove", handlePointerMove);
+      el?.removeEventListener("pointerout", handlePointerUp);
+      el?.removeEventListener("pointerup", handlePointerUp);
+      el?.removeEventListener("pointerdown", handlePointerDown);
+      el?.removeEventListener("pointermove", handlePointerMove);
     };
-  }, [element, handlePointerUp, handlePointerDown, handlePointerMove]);
+  }, [el, handlePointerUp, handlePointerDown, handlePointerMove]);
 
   return {
     isDragging,

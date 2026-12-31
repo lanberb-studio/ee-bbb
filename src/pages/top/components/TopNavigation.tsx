@@ -6,7 +6,7 @@ import { useTheme } from "../../../app/hooks/useTheme";
 import { getSurfaceColor } from "../../../canvas/utils";
 import { TopNavigationItem } from "./TopNavigationItem";
 
-const List = styled.ul<{ hasBorder: boolean }>`
+const List = styled.ul<{ showBorder: boolean }>`
   position: fixed;
   width: 100%;
   height: 100%;
@@ -25,7 +25,7 @@ const List = styled.ul<{ hasBorder: boolean }>`
     pointer-events: none;
     border-style: solid;
     border-color: var(${({ theme }) => theme.surface.primaryInversed});
-    border-width: ${({ hasBorder }) => (hasBorder ? 8 : 0)}px;
+    border-width: ${({ showBorder }) => (showBorder ? 8 : 0)}px;
     transition: 200ms border-width;
     box-sizing: border-box;
   }
@@ -67,7 +67,7 @@ export const TopNavigation: FC = () => {
   }, [themeState, engine, movement, update]);
 
   return (
-    <List hasBorder={globalStore.isEndedOpeningAnimation}>
+    <List showBorder={globalStore.isEndedOpeningAnimation}>
       {globalStore.isEndedOpeningAnimation && (
         <>
           <TopNavigationItem

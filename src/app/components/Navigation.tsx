@@ -15,7 +15,7 @@ import { Link } from "./Link";
 import { SegmentControl } from "./SegmentControl";
 import { Stack } from "./Stack";
 
-export const ROUTES = {
+export const routes = {
   top: "/",
   blog: "/blog",
   gallery: "/gallery",
@@ -23,10 +23,10 @@ export const ROUTES = {
   hello: "/hello",
 };
 
-const NAVIGATION_KEYS: (keyof typeof ROUTES)[] = ["top", "blog"];
+const navKeys: (keyof typeof routes)[] = ["top", "blog"];
 
-const NAVIGATION_CELL_WIDTH_PC = 84;
-const NAVIGATION_CELL_WIDTH_SP = 72;
+const _NavigationCellWidth_PC = 84;
+const _NavigationCellWidth_SP = 72;
 
 const _NavigationTransitionItem = styled(Box)<TransitionProps>`
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.16);
@@ -61,14 +61,14 @@ const _NavigationCellList = styled(Stack)`
     position: absolute;
     border-radius: 6px;
     left: 0;
-    width: ${NAVIGATION_CELL_WIDTH_PC}px;
+    width: ${_NavigationCellWidth_PC}px;
     height: 100%;
     transform: translateX(var(--pseudoElementPositionX));
     background-color: var(${({ theme }) => theme.surface.primaryInversed});
     box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.32);
 
     @media ${MediaQuery.sp} {
-      width: ${NAVIGATION_CELL_WIDTH_SP}px;
+      width: ${_NavigationCellWidth_SP}px;
     }
   }
 `;
@@ -87,11 +87,11 @@ export const Navigation: FC = () => {
   );
 
   const pseudoElementPositionX = (() => {
-    const index = NAVIGATION_KEYS.findIndex((route) => `/${route}` === location.pathname);
+    const index = navKeys.findIndex((route) => `/${route}` === location.pathname);
     const width =
       typeof window !== "undefined" && window.matchMedia(MediaQuery.sp).matches
-        ? NAVIGATION_CELL_WIDTH_SP
-        : NAVIGATION_CELL_WIDTH_PC;
+        ? _NavigationCellWidth_SP
+        : _NavigationCellWidth_PC;
     return width * Math.max(0, index);
   })();
 
@@ -123,17 +123,17 @@ export const Navigation: FC = () => {
             } as CSSProperties
           }
         >
-          {NAVIGATION_KEYS.map((key) => {
+          {navKeys.map((key) => {
             const pathname = `/${key === "top" ? "" : key}`;
             return (
               <_NavigationCell
                 key={key}
-                href={ROUTES[key]}
+                href={routes[key]}
                 ta="center"
                 tt="capitalize"
                 width={[
-                  { key: "sp", value: NAVIGATION_CELL_WIDTH_SP },
-                  { key: "pc", value: NAVIGATION_CELL_WIDTH_PC },
+                  { key: "sp", value: _NavigationCellWidth_SP },
+                  { key: "pc", value: _NavigationCellWidth_PC },
                 ]}
                 radius={6}
                 py={4}

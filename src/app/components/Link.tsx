@@ -13,7 +13,7 @@ import {
 } from "../../components/styles/mixins";
 import { Text } from "./Text";
 
-const PROTOCOL = {
+const protocol = {
   http: "http://",
   https: "https://",
 };
@@ -30,7 +30,7 @@ const ExternalLink = styled.a<Props>`
 `;
 
 export const Link: FC<PropsWithChildren<Props>> = ({ children, href, ...rest }) => {
-  const isExternal = href.startsWith(PROTOCOL.http) || href.startsWith(PROTOCOL.https);
+  const isExternal = href.startsWith(protocol.http) || href.startsWith(protocol.https);
 
   if (isExternal) {
     return (

@@ -5,14 +5,14 @@ import { Modal } from "./Modal";
 import { Stack, StackItem } from "./Stack";
 
 export const FootprintModal: FC = () => {
-  const globalStore = useGlobalStore();
+  const dialogStore = useGlobalStore();
 
   const handleOnRequestClose = useCallback(() => {
-    globalStore.closeCreateStickerModal();
-  }, [globalStore]);
+    dialogStore.closeCreateStickerModal();
+  }, [dialogStore]);
 
   return (
-    <Modal isOpen={globalStore.isOpenCreateStickerModal} onRequestClose={handleOnRequestClose}>
+    <Modal isOpen={dialogStore.isOpenCreateStickerModal} onRequestClose={handleOnRequestClose}>
       <Stack direction="column" height="100%">
         <StackItem grow={1}>
           <Stack height="100%">

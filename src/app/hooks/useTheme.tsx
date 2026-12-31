@@ -36,8 +36,8 @@ const getSystemThemeMode = (): ThemeMode => {
 };
 
 export const ThemeStateProvider: FC<PropsWithChildren> = ({ children }) => {
-  const persistedThemeMode = useThemeStore((store) => store.themeMode);
-  const setThemeMode = useThemeStore((store) => store.setThemeMode);
+  const persistedThemeMode = useThemeStore((s) => s.themeMode);
+  const setThemeMode = useThemeStore((s) => s.setThemeMode);
 
   const systemThemeMode = getSystemThemeMode();
   const themeMode = persistedThemeMode ?? systemThemeMode;

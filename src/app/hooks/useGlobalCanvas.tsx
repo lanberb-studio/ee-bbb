@@ -4,7 +4,7 @@ import { useEngine } from "./useEngine";
 import { usePointer } from "./usePointer";
 
 type State = {
-  element: ReturnType<typeof useCanvas>["element"];
+  el: ReturnType<typeof useCanvas>["el"];
   context2d: ReturnType<typeof useCanvas>["context2d"];
   canvasRef: ReturnType<typeof useCanvas>["canvasRef"];
 
@@ -20,7 +20,7 @@ const GlobalCanvasContext = createContext<State | null>(null);
 export const GlobalCanvasProvider: FC<PropsWithChildren> = ({ children }) => {
   const canvas = useCanvas();
   const engine = useEngine(canvas.context2d);
-  const pointer = usePointer(canvas.element);
+  const pointer = usePointer(canvas.el);
 
   return (
     <GlobalCanvasContext.Provider

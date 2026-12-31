@@ -40,7 +40,7 @@ export const TopPage: FC = () => {
   const themeState = useTheme();
   const globalStore = useGlobalStore();
   const { movement, engine, isDragging, update } = useGlobalCanvas();
-  const images = useListImages(STICKER_SETTING_LIST);
+  const listImage = useListImages(STICKER_SETTING_LIST);
 
   const { setInertiaVelocity, startInertia, stopInertia } = useInertia();
 
@@ -106,16 +106,16 @@ export const TopPage: FC = () => {
     globalStore.setIsEndedOpeningAnimation();
   }, [globalStore.setIsGrabbable, globalStore.setIsEndedOpeningAnimation]);
   useEffect(() => {
-    if (themeState == null || engine == null || images.length === 0) {
+    if (themeState == null || engine == null || listImage.length === 0) {
       return;
     }
     const [
       expandChromStickerImage,
       earthLogoStickerImage,
-      starLikeStickerImage,
+      startLikeStickerImage,
       rotateTextStickerImage,
       streetPaintStickerImage,
-    ] = images;
+    ] = listImage;
     engine.render.clear();
     engine.setter.addOpeningAnimationImage({
       image: expandChromStickerImage.image,
@@ -128,7 +128,7 @@ export const TopPage: FC = () => {
       y: -560,
     });
     engine.setter.addOpeningAnimationImage({
-      image: starLikeStickerImage.image,
+      image: startLikeStickerImage.image,
       x: 600,
       y: 200,
     });
@@ -147,7 +147,7 @@ export const TopPage: FC = () => {
       getSurfaceColor("primaryInversed", themeState),
       handleOnOpeningAnimationComplete,
     );
-  }, [themeState, images, engine, handleOnOpeningAnimationComplete]);
+  }, [themeState, listImage, engine, handleOnOpeningAnimationComplete]);
 
   return (
     <PageLayout title="EE-BBB.©">

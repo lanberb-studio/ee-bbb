@@ -5,20 +5,20 @@ export const useDataFetch = <T>(url: string): { data: T | null; error: Error | n
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    let isCancelled = false;
+    let fetched = false;
 
     (async () => {
       try {
-        const response = await fetch(url);
-        const data: T = await response.json();
-        if (!isCancelled) setData(data);
-      } catch (error) {
-        if (!isCancelled) setError(error as Error);
+        const res = await fetch(url);
+        const data: T = await res.json();
+        if (!fetched) setData(data);
+      } catch (err) {
+        if (!fetched) setError(err as Error);
       }
     })();
 
     return () => {
-      isCancelled = true;
+      fetched = true;
     };
   }, [url]);
 

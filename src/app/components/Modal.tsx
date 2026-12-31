@@ -38,12 +38,12 @@ const _Dialog = styled.dialog`
   }
 `;
 
-interface Props {
+interface _FrameProps {
   isOpen: boolean;
   onRequestClose: () => void;
 }
 
-export const Modal: FC<Props & PropsWithChildren> = ({ children, isOpen, onRequestClose }) => {
+export const Modal: FC<_FrameProps & PropsWithChildren> = ({ children, isOpen, onRequestClose }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const stopPropagation = useCallback((event: MouseEvent<HTMLElement>) => {

@@ -5,16 +5,16 @@ import { type BaseProps, base } from "../../components/styles/mixins";
 import { useGlobalCanvas } from "../hooks/useGlobalCanvas";
 import { useGlobalStore } from "../hooks/useGlobalStore";
 
-const GRABBABLE_STYLE = css`
+const grabbableStyle = css`
   cursor: grab;
   &:active {
     cursor: grabbing;
   }
 `;
 
-const _Canvas = styled.canvas<BaseProps & { isGrabbable: boolean }>`
+const _Canvas = styled.canvas<BaseProps & { grabbable: boolean }>`
   ${base}
-  ${({ isGrabbable = false }) => isGrabbable && GRABBABLE_STYLE}
+  ${({ grabbable = false }) => grabbable && grabbableStyle}
 `;
 
 export const Canvas: FC = () => {
@@ -24,7 +24,7 @@ export const Canvas: FC = () => {
   return (
     <_Canvas
       ref={canvasRef}
-      isGrabbable={globalStore.isGrabbable}
+      grabbable={globalStore.isGrabbable}
       position="fixed"
       inset={0}
       width="100%"

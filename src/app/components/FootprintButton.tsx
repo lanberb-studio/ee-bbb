@@ -19,7 +19,7 @@ const _Button = styled.button`
   fill: currentColor;
 `;
 
-const ROTATE_TEXT_KEYFRAMES = keyframes`
+const _rotateTextKeyframes = keyframes`
   from {
     transform: rotate(0deg);
   }
@@ -28,11 +28,11 @@ const ROTATE_TEXT_KEYFRAMES = keyframes`
   }
 `;
 
-const _RotateText = styled.svg<{ isReversed?: boolean }>`
+const _RotateText = styled.svg<{ reverse?: boolean }>`
   position: absolute;
   inset: 0;
   margin: auto;
-  animation: ${ROTATE_TEXT_KEYFRAMES} 32000ms linear infinite ${({ isReversed }) => (isReversed ? "reverse" : "normal")};
+  animation: ${_rotateTextKeyframes} 32000ms linear infinite ${({ reverse }) => (reverse ? "reverse" : "normal")};
   overflow: visible;
 `;
 
@@ -60,7 +60,7 @@ export const FootprintButton: FC<Props> = ({ onClick }) => {
           </Text>
         </_RotateText>
 
-        <_RotateText viewBox="0 0 160 160" width="88%" height="88%" isReversed>
+        <_RotateText viewBox="0 0 160 160" width="88%" height="88%" reverse>
           <defs>
             <path id="circlePath" d="M 80,8 A 72,72 0 1,1 79.99,8" />
           </defs>

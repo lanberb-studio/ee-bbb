@@ -20,13 +20,13 @@ const _HiddenInput = styled.input`
   opacity: 0;
 `;
 
-const Label = styled(Text)<{ isSelected: boolean }>`
+const Label = styled(Text)<{ selected: boolean }>`
   color: var(
-    ${({ theme, isSelected }) => {
-      return isSelected ? theme.text.primaryInversed : theme.text.primaryDisabled;
+    ${({ theme, selected }) => {
+      return selected ? theme.text.primaryInversed : theme.text.primaryDisabled;
     }}
   );
-  opacity: ${({ isSelected }) => (isSelected ? 1 : 0.4)};
+  opacity: ${({ selected }) => (selected ? 1 : 0.4)};
   display: inline-flex;
   align-items: center;
 
@@ -44,8 +44,8 @@ interface Props {
 
 export const SegmentControl: FC<Props> = ({ items, name, defaultKey, onSelect }) => {
   const handleOnInput = useCallback(
-    (event: FormEvent<HTMLInputElement>) => {
-      onSelect(event.currentTarget.value);
+    (e: FormEvent<HTMLInputElement>) => {
+      onSelect(e.currentTarget.value);
     },
     [onSelect],
   );
@@ -58,7 +58,7 @@ export const SegmentControl: FC<Props> = ({ items, name, defaultKey, onSelect })
         return (
           <Item key={item.key} alignItems="center">
             <_HiddenInput type="radio" name={name} value={value} id={value} onInput={handleOnInput} />
-            <Label as="label" isSelected={value === defaultKey} htmlFor={value} fz={14}>
+            <Label as="label" selected={value === defaultKey} htmlFor={value} fz={14}>
               {item}
             </Label>
           </Item>
