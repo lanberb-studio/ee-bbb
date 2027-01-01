@@ -47,18 +47,20 @@ flowchart TB
 ```mermaid
 flowchart TB
     core["core/<br>入口・ルート・SSR"]
-    api["core/api/<br>サーバー専用"]
-    pages["pages/<br>ページごと"]
-    app["app/<br>全体で使うもの、App.tsx"]
-    canvas["core/canvas/<br>描画エンジン"]
+    app["app/<br>全ページ共通の外枠"]
+    subgraph features["features/"]
+        feature["機能ごと<br>pages・components など"]
+        api["機能ごとの api/<br>サーバー専用"]
+        common["_/<br>共通の部品・フック・描画エンジン"]
+    end
 
-    core --> api
-    core --> pages
     core --> app
-    pages -.->|"型だけ"| api
-    pages --> app
-    pages --> canvas
-    app --> canvas
+    core --> feature
+    core --> api
+    app --> feature
+    app --> common
+    feature -.->|"型だけ"| api
+    feature --> common
 ```
 
 ## ページ

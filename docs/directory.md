@@ -4,29 +4,37 @@
 
 ## 構成
 
-機能ではなくページで分ける。
+機能で分ける。ページも機能の中に置く。
 
 ```text
-static/             記事のMDX。blogs/ と works/
+static/                 記事のMDX。blogs/ と works/
 src/
-├── core/           アプリを動かす仕組み
-│   ├── routes.ts         URLとページの対応表
-│   ├── renderer.tsx      SSR
-│   ├── server.ts         サーバーの入口。ルーティングだけを行う
-│   ├── client.tsx        ブラウザの入口
-│   ├── api/              データごとのAPI。サーバー専用
-│   └── canvas/           描画エンジン。Reactを知らず、外を読み込まない
-├── pages/          ページごと
-│   ├── blogList/         ページ本体と loader.ts は直下。ほかは components/・hooks/・utils/
-│   └── error/            エラーページ
-├── app/            アプリ全体で使うもの
-│   ├── App.tsx           全ページ共通の外枠
+├── core/               アプリを動かす仕組み
+│   ├── routes.ts           URLとページの対応表
+│   ├── renderer.tsx        SSR
+│   ├── server.ts           サーバーの入口。ルーティングだけを行う
+│   └── client.tsx          ブラウザの入口
+├── app/                全ページ共通の外枠
+│   ├── App.tsx
 │   ├── global.css
-│   ├── components/       共通の部品。CSSも同じ場所
-│   ├── hooks/            フックと、共有する値のContext
-│   └── utils/            言語・テーマのCookieの読み書きと初回の判定など
-└── assets/         画像、アイコン、日英の辞書
+│   └── components/         画面に固定で使うUI。Navigation、Header、Footer
+├── features/           機能ごと
+│   ├── _/                  共通のもの。特定の機能を知らない
+│   │   ├── components/         共通の部品。Button、Modal、Canvasなど
+│   │   ├── hooks/              共通のフックと、共有する値のContext
+│   │   ├── utils/              言語・テーマのCookieの読み書きと初回の判定など
+│   │   └── canvas/             描画エンジン。Reactを知らず、外を読み込まない
+│   └── blog/               機能の例
+│       ├── pages/              ページ本体とloader
+│       ├── api/                データごとのAPI。サーバー専用
+│       ├── components/         CSSも同じ場所
+│       ├── hooks/
+│       └── utils/
+└── assets/             画像、アイコン、日英の辞書
 ```
+
+- `features/<機能名>/` の中のフォルダは、必要なものだけ作る
+- トップやエラーページも、1つの機能として `features/` に置く
 
 ## 全ページ共通の外枠
 
@@ -35,16 +43,14 @@ src/
 
 ## 読み込んでよい向き
 
-- `core` → `pages` → `app` の一方向
-- 例外:
-  - `core/canvas/` は `pages` と `app` からも読み込んでよい
-  - `pages` から `core/api/` は、型だけ読み込んでよい（`import type`）
-- サーバー専用のファイル（`server.ts` `renderer.tsx` `api/`）は、ブラウザ側から読み込めないようにチェックする
+- `core` → `app` → `features/<機能名>` → `features/_` の一方向
+- ほかの機能を読み込んでよいのは、`features/<機能名>/pages/` のファイルだけ
+- サーバー専用のファイル（`server.ts` `renderer.tsx` `features/<機能名>/api/`）は、ブラウザ側から読み込めないようにチェックする。型だけの読み込み（`import type`）はよい
 - `shared/` は作らない
 
 ## 置き場所
 
 - 記事: `static/`。`public/` はViteがそのまま公開し、下書きも見えてしまうため使わない
-- API: `src/core/api/`。複数のページから使える。1ファイルに型（スキーマ）と処理を書く
+- API: `src/features/<機能名>/api/`。1ファイルに型（スキーマ）と処理を書く。`core/server.ts` がつなぐため、ほかの機能のページからも呼べる
 - テスト: 対象のファイルと同じ階層
 - 名前の付け方: `.claude/rules/naming-convention.md`
