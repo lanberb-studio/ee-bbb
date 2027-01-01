@@ -1,3 +1,6 @@
+// React Refresh の準備。コンポーネントより先に読み込む
+import "@vitejs/plugin-react/preamble";
+
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
