@@ -16,7 +16,7 @@ export default defineConfig({
         // フックのテストは必須にしない
         "**/hooks/**",
         // Canvasに絵を描く部分。座標や慣性の計算は対象に含む
-        "src/features/_/canvas/render.ts",
+        "src/features/_/canvas-engines/render.ts",
       ],
       thresholds: { 100: true },
     },

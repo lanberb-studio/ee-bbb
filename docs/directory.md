@@ -23,7 +23,7 @@ src/
 │   │   ├── components/         共通の部品。Button、Modal、Canvasなど
 │   │   ├── hooks/              共通のフックと、共有する値のContext
 │   │   ├── utils/              言語・テーマのCookieの読み書きと初回の判定など
-│   │   └── canvas/             描画エンジン。Reactを知らず、外を読み込まない
+│   │   └── canvas-engines/     描画エンジン。Reactを知らず、外を読み込まない
 │   └── blog/               機能の例
 │       ├── pages/              ページ本体とloader
 │       ├── api/                データごとのAPI。サーバー専用
