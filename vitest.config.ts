@@ -1,7 +1,9 @@
+import mdx from "@mdx-js/rollup";
 import { defineConfig } from "vitest/config";
 
 // WorkersとReactのプラグインを読み込まないよう、vite.config.ts とは分ける
 export default defineConfig({
+  plugins: [{ enforce: "pre", ...mdx({ jsxImportSource: "@emotion/react" }) }],
   test: {
     include: ["src/**/*.test.ts"],
     coverage: {
