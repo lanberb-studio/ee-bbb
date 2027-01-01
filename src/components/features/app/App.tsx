@@ -1,9 +1,9 @@
 import { Global } from "@emotion/react";
 import type { FC } from "react";
 import { Route, Routes } from "react-router";
-import { Navigation } from "../../../app/components/Navigation";
 import { Canvas } from "../../../features/_/components/Canvas";
 import { SvgResourceArea } from "../../../features/_/components/SvgResourceArea";
+import { Navigation } from "../../../features/app/components/Navigation";
 import { BlogListPage } from "../../../features/blog/pages/BlogListPage";
 import { FootprintModal } from "../../../features/footprint/components/FootprintModal";
 import { TopPage } from "../../../features/top/pages/TopPage";

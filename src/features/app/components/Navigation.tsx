@@ -1,19 +1,19 @@
 import styled from "@emotion/styled";
 import { type CSSProperties, type FC, useCallback } from "react";
 import { useLocation } from "react-router";
-import { MediaQuery } from "../../components/styles/media";
+import { MediaQuery } from "../../../components/styles/media";
 import {
   GLOBAL_TRANSITION_DURATION,
   type TransitionProps,
   transition,
-} from "../../components/styles/mixins/transition";
-import type { ThemeMode } from "../../components/styles/theme";
-import { Box } from "../../features/_/components/Box";
-import { Icon } from "../../features/_/components/Icon";
-import { Link } from "../../features/_/components/Link";
-import { SegmentControl } from "../../features/_/components/SegmentControl";
-import { Stack } from "../../features/_/components/Stack";
-import { useTheme } from "../../features/_/hooks/useTheme";
+} from "../../../components/styles/mixins/transition";
+import type { ThemeMode } from "../../../components/styles/theme";
+import { Box } from "../../_/components/Box";
+import { Icon } from "../../_/components/Icon";
+import { Link } from "../../_/components/Link";
+import { SegmentControl } from "../../_/components/SegmentControl";
+import { Stack } from "../../_/components/Stack";
+import { useTheme } from "../../_/hooks/useTheme";
 
 export const routes = {
   top: "/",
