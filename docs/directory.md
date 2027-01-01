@@ -4,7 +4,7 @@
 
 ## 構成
 
-機能で分ける。ページも機能の中に置く。
+機能で分ける。
 
 ```text
 static/                 記事のMDX。blogs/ と works/
@@ -51,6 +51,6 @@ src/
 ## 置き場所
 
 - 記事: `static/`。`public/` はViteがそのまま公開し、下書きも見えてしまうため使わない
-- API: `src/features/<機能名>/api/`。1ファイルに型（スキーマ）と処理を書く。`core/server.ts` がつなぐため、ほかの機能のページからも呼べる
+- API: `src/features/<機能名>/api/`。1ファイルに型（スキーマ）と処理を書く
 - テスト: 対象のファイルと同じ階層
 - 名前の付け方: `.claude/rules/naming-convention.md`

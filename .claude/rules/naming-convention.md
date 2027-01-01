@@ -28,7 +28,7 @@ description: "ファイル・ディレクトリ・コードに名前を付ける
 
 - ディレクトリ名: 1語が望ましい
   - 2語以上になる場合は、ディレクトリの責務が大きすぎる可能性がある。作業を止めて作業者に確認する
-  - `src/features/` 直下は機能名にする。例外の `_` は、機能をまたいで使う共通のものを置く。並び順で一番上に来るように `_` とする
+  - `src/features/` 直下は機能名にする。例外の `_` には、機能をまたいで使う共通のものを置く
 - `.tsx` ファイル（コンポーネント）: UpperCamelCase（例: `App.tsx`）。`src/core/` の `renderer.tsx`・`client.tsx` は lowerCamelCase
 - 上記以外のファイル名: lowerCamelCase（例: `apiRouter.ts`、`useTheme.ts`）
 
