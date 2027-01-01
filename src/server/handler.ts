@@ -7,13 +7,13 @@ interface BlogMeta {
 }
 
 export const handleRequestListBlog = (_req: Request): Response => {
-  const blogModules = import.meta.glob<{ meta: BlogMeta }>("../../docs/blog/*.mdx", {
+  const blogModules = import.meta.glob<{ meta: BlogMeta }>("../../static/blogs/*.mdx", {
     eager: true,
   });
 
   const blogs = Object.entries(blogModules)
     .map(([path, blog]) => {
-      const id = path.replace("../../docs/blog/", "").replace(".mdx", "");
+      const id = path.replace("../../static/blogs/", "").replace(".mdx", "");
       return {
         id,
         title: blog.meta.title,

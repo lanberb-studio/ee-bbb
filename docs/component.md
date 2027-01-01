@@ -6,9 +6,10 @@
 
 | 置き場所 | 役割 | 使ってよいコンポーネント |
 | --- | --- | --- |
-| `src/pages/<ページ名>/` 直下（ページ本体） | loaderからデータを受け取り、コンポーネントを並べる | 同じページの `components/`、`src/app/components/` |
-| `src/pages/<ページ名>/components/` | そのページだけで使う。データはpropsで受け取る | `src/app/components/` |
-| `src/app/components/` | 複数の場所で使う。どのページのことも知らない | `src/app/components/` |
+| `src/features/<機能名>/pages/`（ページ本体） | loaderからデータを受け取り、コンポーネントを並べる | `src/features/app/` を除く、`src/features/` のすべての `components/` |
+| `src/features/<機能名>/components/` | その機能で使う。データはpropsで受け取る | 同じ機能の `components/`、`src/features/_/components/` |
+| `src/features/_/components/` | 複数の場所で使う。どの機能のことも知らない | `src/features/_/components/` |
+| `src/features/app/components/` | 全ページで画面に固定して使う | `src/features/` のすべての `components/` |
 
 ## ファイルに分ける基準
 
@@ -18,7 +19,7 @@
 
 ## Base UI
 
-- `src/app/components/` のコンポーネントで包んで使う。ほかの場所から直接使わない
+- `src/features/_/components/` のコンポーネントで包んで使う。ほかの場所から直接使わない
 - 包む部品は、実際に使うものだけ作る
 
 ## スタイル

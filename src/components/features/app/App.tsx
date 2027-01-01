@@ -1,13 +1,13 @@
 import { Global } from "@emotion/react";
 import type { FC } from "react";
 import { Route, Routes } from "react-router";
+import { Canvas } from "../../../features/_/components/Canvas";
+import { SvgResourceArea } from "../../../features/_/components/SvgResourceArea";
+import { Navigation } from "../../../features/app/components/Navigation";
+import { BlogListPage } from "../../../features/blog/pages/BlogListPage";
+import { FootprintModal } from "../../../features/footprint/components/FootprintModal";
+import { TopPage } from "../../../features/top/pages/TopPage";
 import { createGlobalStyles } from "../../styles/globalStyles";
-import { Page as BlogPage } from "../blog/Page";
-import { Page as TopPage } from "../top/Page";
-import { GlobalCanvas } from "./components/GlobalCanvas";
-import { GlobalFootprintDialog } from "./components/GlobalFootprintDialog";
-import { GlobalNavigation } from "./components/GlobalNavigation";
-import { SvgResourceArea } from "./SvgResourceArea";
 
 export const App: FC = () => {
   return (
@@ -31,13 +31,13 @@ export const App: FC = () => {
       <body>
         <div>
           <Global styles={createGlobalStyles} />
-          <GlobalCanvas />
-          <GlobalNavigation />
-          <GlobalFootprintDialog />
+          <Canvas />
+          <Navigation />
+          <FootprintModal />
 
           <Routes>
             <Route path="/" element={<TopPage />} />
-            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog" element={<BlogListPage />} />
           </Routes>
         </div>
         <SvgResourceArea />

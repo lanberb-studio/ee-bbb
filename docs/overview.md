@@ -42,38 +42,26 @@ flowchart TB
 
 ## コードを使う向き
 
-矢印の先を読み込む。点線は型だけ。
+矢印は `import` の向き。点線は型だけ。
 
 ```mermaid
 flowchart TB
     core["core/<br>入口・ルート・SSR"]
-    api["core/api/<br>サーバー専用"]
-    pages["pages/<br>ページごと"]
-    app["app/<br>全体で使うもの、App.tsx"]
-    canvas["core/canvas/<br>描画エンジン"]
+    subgraph features["features/"]
+        app["app/<br>全ページ共通の外枠"]
+        feature["機能ごと<br>pages・components など"]
+        api["機能ごとの api/<br>サーバー専用"]
+        common["_/<br>共通の部品・フック・描画エンジン"]
+    end
 
-    core --> api
-    core --> pages
     core --> app
-    pages -.->|"型だけ"| api
-    pages --> app
-    pages --> canvas
-    app --> canvas
+    core --> feature
+    core --> api
+    app --> feature
+    app --> common
+    feature -.->|"型だけをimport"| api
+    feature --> common
 ```
-
-## ページ
-
-言語でURLを分けない。
-
-| URL | 内容 |
-| --- | --- |
-| `/` | トップ |
-| `/about` | About。Contactはこの中のセクション |
-| `/blog` | ブログ一覧 |
-| `/blog/:slug` | ブログ記事 |
-| `/works` | 実績一覧 |
-| `/works/:slug` | 実績の詳細 |
-| `/gallery` | ギャラリー |
 
 ## 設計書一覧
 
