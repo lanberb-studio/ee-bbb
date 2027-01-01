@@ -1,8 +1,8 @@
 import { renderToReadableStream } from "react-dom/server";
 import { StaticRouter } from "react-router";
-import { GlobalCanvasProvider } from "../app/hooks/useGlobalCanvas";
-import { ThemeStateProvider } from "../app/hooks/useTheme";
 import { App } from "../components/features/app/App";
+import { GlobalCanvasProvider } from "../features/_/hooks/useGlobalCanvas";
+import { ThemeStateProvider } from "../features/_/hooks/useTheme";
 import { createApiResponse } from "./apiRouter";
 
 export default {

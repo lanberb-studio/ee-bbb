@@ -1,6 +1,6 @@
 import type { ComponentType, FC, PropsWithChildren } from "react";
-import { Stack } from "../../app/components/Stack";
-import { Text } from "../../app/components/Text";
+import { Stack } from "../../_/components/Stack";
+import { Text } from "../../_/components/Text";
 
 interface Props {
   /** MDXから読み込んだ記事本文 */

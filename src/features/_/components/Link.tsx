@@ -10,7 +10,7 @@ import {
   paddings,
   type TypographyProps,
   typography,
-} from "../../components/styles/mixins";
+} from "../../../components/styles/mixins";
 import { Text } from "./Text";
 
 const protocol = {

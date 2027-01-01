@@ -4,12 +4,12 @@ import type { FC } from "react";
  * SVGを <use/> もしくは CSS で使用するために事前にHTMLに組み込んでおく。
  * Cloudflare上でSSRされ、クライアントでは再計算されないのでXSSの心配はない。
  */
-const iconModules = import.meta.glob<string>("../../assets/images/icons/*.svg", {
+const iconModules = import.meta.glob<string>("../../../assets/images/icons/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const filterModules = import.meta.glob<string>("../../assets/filters/*.svg", {
+const filterModules = import.meta.glob<string>("../../../assets/filters/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,

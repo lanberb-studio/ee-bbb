@@ -2,8 +2,8 @@ import { ThemeProvider as EmotionThemeProvider } from "@emotion/react";
 import { createContext, type FC, type PropsWithChildren, useCallback, useContext, useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { PrefersColorScheme } from "../../components/styles/media";
-import { type ThemeMode, type ThemeState, themeKeyMap } from "../../components/styles/theme";
+import { PrefersColorScheme } from "../../../components/styles/media";
+import { type ThemeMode, type ThemeState, themeKeyMap } from "../../../components/styles/theme";
 
 type ThemeStore = {
   themeMode: ThemeMode | null;

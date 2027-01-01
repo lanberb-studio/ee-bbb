@@ -8,12 +8,12 @@ import {
   transition,
 } from "../../components/styles/mixins/transition";
 import type { ThemeMode } from "../../components/styles/theme";
-import { useTheme } from "../hooks/useTheme";
-import { Box } from "./Box";
-import { Icon } from "./Icon";
-import { Link } from "./Link";
-import { SegmentControl } from "./SegmentControl";
-import { Stack } from "./Stack";
+import { Box } from "../../features/_/components/Box";
+import { Icon } from "../../features/_/components/Icon";
+import { Link } from "../../features/_/components/Link";
+import { SegmentControl } from "../../features/_/components/SegmentControl";
+import { Stack } from "../../features/_/components/Stack";
+import { useTheme } from "../../features/_/hooks/useTheme";
 
 export const routes = {
   top: "/",

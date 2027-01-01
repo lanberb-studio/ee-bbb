@@ -1,17 +1,17 @@
 import { type FC, useCallback, useEffect } from "react";
-import { PageLayout } from "../../app/components/PageLayout";
-import { useGlobalCanvas } from "../../app/hooks/useGlobalCanvas";
-import { useGlobalStore } from "../../app/hooks/useGlobalStore";
-import { useInertia } from "../../app/hooks/useInertia";
-import { useListImages } from "../../app/hooks/useListImages";
-import { useTheme } from "../../app/hooks/useTheme";
-import EarthLogoStickerImage from "../../assets/images/stickers/earth-logo.png";
-import ExpandChromStickerImage from "../../assets/images/stickers/expand-chrom.png";
-import RotateTextStickerImage from "../../assets/images/stickers/rotate-text.png";
-import StarLikeStickerImage from "../../assets/images/stickers/star-like.png";
-import StreetPaintStickerImage from "../../assets/images/stickers/street-paint.png";
-import { getMobileFullWidthWithMargin, getSurfaceColor, isMobile } from "../../canvas/utils";
-import { TopNavigation } from "./components/TopNavigation";
+import EarthLogoStickerImage from "../../../assets/images/stickers/earth-logo.png";
+import ExpandChromStickerImage from "../../../assets/images/stickers/expand-chrom.png";
+import RotateTextStickerImage from "../../../assets/images/stickers/rotate-text.png";
+import StarLikeStickerImage from "../../../assets/images/stickers/star-like.png";
+import StreetPaintStickerImage from "../../../assets/images/stickers/street-paint.png";
+import { getMobileFullWidthWithMargin, getSurfaceColor, isMobile } from "../../../canvas/utils";
+import { PageLayout } from "../../_/components/PageLayout";
+import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
+import { useGlobalStore } from "../../_/hooks/useGlobalStore";
+import { useInertia } from "../../_/hooks/useInertia";
+import { useListImages } from "../../_/hooks/useListImages";
+import { useTheme } from "../../_/hooks/useTheme";
+import { TopNavigation } from "../components/TopNavigation";
 
 const STICKER_SETTING_LIST = [
   {

@@ -1,12 +1,12 @@
 import { type FC, useEffect } from "react";
-import { PageLayout } from "../../app/components/PageLayout";
-import { PageTitle } from "../../app/components/PageTitle";
-import { useDataFetch } from "../../app/hooks/useDataFetch";
-import { useGlobalCanvas } from "../../app/hooks/useGlobalCanvas";
-import { useTheme } from "../../app/hooks/useTheme";
-import { getSurfaceColor } from "../../canvas/utils";
-import type { TypeListBlogResponse } from "../../server/schema";
-import { BlogList } from "./components/BlogList";
+import { getSurfaceColor } from "../../../canvas/utils";
+import type { TypeListBlogResponse } from "../../../server/schema";
+import { PageLayout } from "../../_/components/PageLayout";
+import { PageTitle } from "../../_/components/PageTitle";
+import { useDataFetch } from "../../_/hooks/useDataFetch";
+import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
+import { useTheme } from "../../_/hooks/useTheme";
+import { BlogList } from "../components/BlogList";
 
 export const BlogListPage: FC = () => {
   const theme = useTheme();

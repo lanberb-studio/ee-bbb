@@ -1,8 +1,8 @@
 import { type FC, useCallback } from "react";
-import { useGlobalStore } from "../../hooks/useGlobalStore";
-import { Box } from "../Box";
-import { Modal } from "../Modal";
-import { Stack, StackItem } from "../Stack";
+import { Box } from "../../_/components/Box";
+import { Modal } from "../../_/components/Modal";
+import { Stack, StackItem } from "../../_/components/Stack";
+import { useGlobalStore } from "../../_/hooks/useGlobalStore";
 
 export const FootprintModal: FC = () => {
   const dialogStore = useGlobalStore();

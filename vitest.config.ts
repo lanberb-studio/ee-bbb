@@ -9,14 +9,14 @@ export default defineConfig({
     coverage: {
       enabled: true,
       provider: "v8",
-      include: ["src/{core,pages,app}/**/*.ts"],
+      include: ["src/{core,app,features}/**/*.ts"],
       exclude: [
         "**/*.test.ts",
         "**/*.d.ts",
         // フックのテストは必須にしない
         "**/hooks/**",
         // Canvasに絵を描く部分。座標や慣性の計算は対象に含む
-        "src/core/canvas/render.ts",
+        "src/features/_/canvas/render.ts",
       ],
       thresholds: { 100: true },
     },

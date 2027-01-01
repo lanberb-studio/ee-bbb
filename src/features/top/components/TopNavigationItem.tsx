@@ -1,10 +1,10 @@
 import styled from "@emotion/styled";
 import { type CSSProperties, type FC, useCallback, useEffect, useState } from "react";
-import { Button } from "../../../app/components/Button";
-import { Icon, type IconName } from "../../../app/components/Icon";
-import { Text } from "../../../app/components/Text";
-import { useGlobalCanvas } from "../../../app/hooks/useGlobalCanvas";
 import { MediaQuery } from "../../../components/styles/media";
+import { Button } from "../../_/components/Button";
+import { Icon, type IconName } from "../../_/components/Icon";
+import { Text } from "../../_/components/Text";
+import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
 
 const ITEM_SIZE = 64;
 const ITEM_POSITION_OFFSET = ITEM_SIZE / 4;

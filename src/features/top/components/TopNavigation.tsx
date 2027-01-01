@@ -1,9 +1,9 @@
 import styled from "@emotion/styled";
 import { type FC, useCallback } from "react";
-import { useGlobalCanvas } from "../../../app/hooks/useGlobalCanvas";
-import { useGlobalStore } from "../../../app/hooks/useGlobalStore";
-import { useTheme } from "../../../app/hooks/useTheme";
 import { getSurfaceColor } from "../../../canvas/utils";
+import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
+import { useGlobalStore } from "../../_/hooks/useGlobalStore";
+import { useTheme } from "../../_/hooks/useTheme";
 import { TopNavigationItem } from "./TopNavigationItem";
 
 const List = styled.ul<{ showBorder: boolean }>`

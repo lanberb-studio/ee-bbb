@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import type { FC } from "react";
-import { type BaseProps, base } from "../../components/styles/mixins";
+import { type BaseProps, base } from "../../../components/styles/mixins";
 import { useGlobalCanvas } from "../hooks/useGlobalCanvas";
 import { useGlobalStore } from "../hooks/useGlobalStore";
 
