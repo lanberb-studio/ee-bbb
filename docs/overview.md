@@ -47,8 +47,8 @@ flowchart TB
 ```mermaid
 flowchart TB
     core["core/<br>入口・ルート・SSR"]
-    app["app/<br>全ページ共通の外枠"]
     subgraph features["features/"]
+        app["app/<br>全ページ共通の外枠"]
         feature["機能ごと<br>pages・components など"]
         api["機能ごとの api/<br>サーバー専用"]
         common["_/<br>共通の部品・フック・描画エンジン"]

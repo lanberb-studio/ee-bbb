@@ -14,16 +14,16 @@ src/
 │   ├── renderer.tsx        SSR
 │   ├── server.ts           サーバーの入口。ルーティングだけを行う
 │   └── client.tsx          ブラウザの入口
-├── app/                全ページ共通の外枠
-│   ├── App.tsx
-│   ├── global.css
-│   └── components/         画面に固定で使うUI。Navigation、Header、Footer
 ├── features/           機能ごと
 │   ├── _/                  共通のもの。特定の機能を知らない
 │   │   ├── components/         共通の部品。Button、Modal、Canvasなど
 │   │   ├── hooks/              共通のフックと、共有する値のContext
 │   │   ├── utils/              言語・テーマのCookieの読み書きと初回の判定など
 │   │   └── canvas-engines/     描画エンジン。Reactを知らず、外を読み込まない
+│   ├── app/                全ページ共通の外枠
+│   │   ├── App.tsx
+│   │   ├── global.css
+│   │   └── components/         画面に固定で使うUI。Navigation、Header、Footer
 │   └── blog/               機能の例
 │       ├── pages/              ページ本体とloader
 │       ├── api/                データごとのAPI。サーバー専用
@@ -43,8 +43,8 @@ src/
 
 ## 読み込んでよい向き
 
-- `core` → `app` → `features/<機能名>` → `features/_` の一方向
-- ほかの機能を読み込んでよいのは、`features/<機能名>/pages/` のファイルだけ
+- `core` → `features/app` → ほかの `features/<機能名>` → `features/_` の一方向
+- ほかの機能を読み込んでよいのは、`features/<機能名>/pages/` と `features/app/` のファイルだけ。`features/app/` を読み込んでよいのは `core` だけ
 - サーバー専用のファイル（`server.ts` `renderer.tsx` `features/<機能名>/api/`）は、ブラウザ側から読み込めないようにチェックする。型だけの読み込み（`import type`）はよい
 - `shared/` は作らない
 

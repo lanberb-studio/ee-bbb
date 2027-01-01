@@ -6,10 +6,10 @@
 
 | 置き場所 | 役割 | 使ってよいコンポーネント |
 | --- | --- | --- |
-| `src/features/<機能名>/pages/`（ページ本体） | loaderからデータを受け取り、コンポーネントを並べる | `src/features/` のすべての `components/` |
+| `src/features/<機能名>/pages/`（ページ本体） | loaderからデータを受け取り、コンポーネントを並べる | `src/features/app/` を除く、`src/features/` のすべての `components/` |
 | `src/features/<機能名>/components/` | その機能で使う。データはpropsで受け取る | 同じ機能の `components/`、`src/features/_/components/` |
 | `src/features/_/components/` | 複数の場所で使う。どの機能のことも知らない | `src/features/_/components/` |
-| `src/app/components/` | 全ページで画面に固定して使う | `src/app/components/`、`src/features/_/components/` |
+| `src/features/app/components/` | 全ページで画面に固定して使う | `src/features/` のすべての `components/` |
 
 ## ファイルに分ける基準
 
