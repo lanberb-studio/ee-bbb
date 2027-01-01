@@ -42,7 +42,9 @@ flowchart TB
 
 ## コードを使う向き
 
-矢印の先を読み込む。点線は型だけ。
+矢印は `import` の向きで、処理を呼び出す流れではない（流れは「リクエストの流れ」の図）。点線は型だけ。
+
+機能の中のコードは、APIの処理を `import` しない。呼び出しはブラウザからはHTTP、SSR中は `core` を通す。
 
 ```mermaid
 flowchart TB
@@ -59,7 +61,7 @@ flowchart TB
     core --> api
     app --> feature
     app --> common
-    feature -.->|"型だけ"| api
+    feature -.->|"型だけをimport"| api
     feature --> common
 ```
 
