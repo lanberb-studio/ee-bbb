@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { type FC, useCallback } from "react";
-import { getSurfaceColor } from "../../../canvas/utils";
+import { getSurfaceColor } from "../../_/canvas-engines/utils";
 import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
 import { useGlobalStore } from "../../_/hooks/useGlobalStore";
 import { useTheme } from "../../_/hooks/useTheme";

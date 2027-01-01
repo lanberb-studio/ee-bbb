@@ -4,8 +4,6 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],
-    // 新しいディレクトリへの移行（#31・#37）でテストが入るまで、0件でも成功させる
-    passWithNoTests: true,
     coverage: {
       enabled: true,
       provider: "v8",

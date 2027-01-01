@@ -8,7 +8,7 @@ export default defineConfig({
 			"nodejs_compat",
 			"global_fetch_strictly_public",
 		],
-		entrypoint: "src/server/index.tsx",
+		entrypoint: "src/core/server.ts",
 		observability: {
 			enabled: true,
 		},

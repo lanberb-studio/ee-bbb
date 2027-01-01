@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     rolldownOptions: {
-      input: "./src/client.tsx",
+      input: "./src/core/client.tsx",
     },
     manifest: true,
   },

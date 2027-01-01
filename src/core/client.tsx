@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
-import { App } from "./components/features/app/App";
-import { ErrorBoundary } from "./features/_/components/ErrorBoundary";
-import { GlobalCanvasProvider } from "./features/_/hooks/useGlobalCanvas";
-import { ThemeStateProvider } from "./features/_/hooks/useTheme";
+import { ErrorBoundary } from "../features/_/components/ErrorBoundary";
+import { GlobalCanvasProvider } from "../features/_/hooks/useGlobalCanvas";
+import { ThemeStateProvider } from "../features/_/hooks/useTheme";
+import { App } from "../features/app/App";
 
 const main = () => {
   hydrateRoot(

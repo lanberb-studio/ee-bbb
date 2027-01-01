@@ -1,13 +1,13 @@
 import { Global } from "@emotion/react";
 import type { FC } from "react";
 import { Route, Routes } from "react-router";
-import { Canvas } from "../../../features/_/components/Canvas";
-import { SvgResourceArea } from "../../../features/_/components/SvgResourceArea";
-import { Navigation } from "../../../features/app/components/Navigation";
-import { BlogListPage } from "../../../features/blog/pages/BlogListPage";
-import { FootprintModal } from "../../../features/footprint/components/FootprintModal";
-import { TopPage } from "../../../features/top/pages/TopPage";
-import { createGlobalStyles } from "../../styles/globalStyles";
+import { createGlobalStyles } from "../../components/styles/globalStyles";
+import { Canvas } from "../_/components/Canvas";
+import { SvgResourceArea } from "../_/components/SvgResourceArea";
+import { BlogListPage } from "../blog/pages/BlogListPage";
+import { FootprintModal } from "../footprint/components/FootprintModal";
+import { TopPage } from "../top/pages/TopPage";
+import { Navigation } from "./components/Navigation";
 
 export const App: FC = () => {
   return (
