@@ -65,20 +65,6 @@ flowchart TB
     feature --> common
 ```
 
-## ページ
-
-言語でURLを分けない。
-
-| URL | 内容 |
-| --- | --- |
-| `/` | トップ |
-| `/about` | About。Contactはこの中のセクション |
-| `/blog` | ブログ一覧 |
-| `/blog/:slug` | ブログ記事 |
-| `/works` | 実績一覧 |
-| `/works/:slug` | 実績の詳細 |
-| `/gallery` | ギャラリー |
-
 ## 設計書一覧
 
 | ファイル | 内容 |
