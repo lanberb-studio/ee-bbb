@@ -3,6 +3,7 @@ import { type FC, type MouseEvent, type PropsWithChildren, useCallback, useEffec
 import { createPortal } from "react-dom";
 import { MediaQuery } from "../../../components/styles/media";
 import { GLOBAL_TRANSITION_DURATION } from "../../../components/styles/mixins/transition";
+import { useIsHydrated } from "../hooks/useIsHydrated";
 import { Stack } from "./Stack";
 
 const _Dialog = styled.dialog`
@@ -45,20 +46,22 @@ interface _FrameProps {
 
 export const Modal: FC<_FrameProps & PropsWithChildren> = ({ children, isOpen, onRequestClose }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const isHydrated = useIsHydrated();
 
   const stopPropagation = useCallback((event: MouseEvent<HTMLElement>) => {
     event.stopPropagation();
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <dialog> が出た後にも動かす
   useEffect(() => {
     if (isOpen) {
       dialogRef.current?.showModal();
     } else {
       dialogRef.current?.close();
     }
-  }, [isOpen]);
+  }, [isOpen, isHydrated]);
 
-  if (typeof document === "undefined") {
+  if (!isHydrated) {
     return null;
   }
 
