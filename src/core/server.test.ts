@@ -76,8 +76,10 @@ describe("server", () => {
     expect(head).toMatch(/<link[^>]+rel="stylesheet"[^>]+href="\/assets\/shared\.css"/);
   });
 
-  it("本番でmanifestを読めないときは、エラーにする", async () => {
+  it("本番でmanifestを読めないときは、500を返す", async () => {
     vi.stubEnv("DEV", false);
-    await expect(request("/")).rejects.toThrow("manifest");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const response = await request("/");
+    expect(response.status).toBe(500);
   });
 });

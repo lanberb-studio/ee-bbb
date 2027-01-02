@@ -1,6 +1,6 @@
 import { createContext } from "react-router";
 
-type ApiFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+export type ApiFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
 /**
  * loaderがAPIを呼ぶときに使う関数

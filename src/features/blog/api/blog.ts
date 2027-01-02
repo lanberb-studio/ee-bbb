@@ -1,3 +1,4 @@
+import { Hono } from "hono";
 import { z } from "zod";
 
 export const GetBlogResponse = z.object({
@@ -20,12 +21,12 @@ interface BlogMeta {
   updatedAt: string;
 }
 
-export const handleRequestListBlog = (_req: Request): Response => {
+export const blogs = new Hono().get("/", (c) => {
   const blogModules = import.meta.glob<{ meta: BlogMeta }>("../../../../static/blogs/*.mdx", {
     eager: true,
   });
 
-  const blogs = Object.entries(blogModules)
+  const list = Object.entries(blogModules)
     .map(([path, blog]) => {
       const id = path.replace("../../../../static/blogs/", "").replace(".mdx", "");
       return {
@@ -39,5 +40,5 @@ export const handleRequestListBlog = (_req: Request): Response => {
       return new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime();
     });
 
-  return Response.json(ListBlogResponse.parse({ blogs }));
-};
+  return c.json(ListBlogResponse.parse({ blogs: list }));
+});

@@ -1,17 +1,18 @@
+import { Hono } from "hono";
 import { RouterContextProvider } from "react-router";
 import { apiFetchContext } from "../features/_/utils/apiFetchContext";
-import { handleRequestListBlog } from "../features/blog/api/blog";
+import { blogs } from "../features/blog/api/blog";
 import { renderPage } from "./renderer";
 
-const handleApi = (path: string, req: Request) =>
-  path === "/api/blogs" ? handleRequestListBlog(req) : new Response("Not Found", { status: 404 });
+const app = new Hono<{ Bindings: Env }>();
 
-export default {
-  async fetch(req, env, _ctx): Promise<Response> {
-    const url = new URL(req.url);
-    if (url.pathname.startsWith("/api/")) return handleApi(url.pathname, req);
-    const context = new RouterContextProvider();
-    context.set(apiFetchContext, async (input) => handleApi(String(input), req));
-    return renderPage(req, env, context);
-  },
-} satisfies ExportedHandler<Env>;
+app.route("/api/blogs", blogs);
+app.all("/api/*", (c) => c.notFound());
+
+app.get("*", (c) => {
+  const context = new RouterContextProvider();
+  context.set(apiFetchContext, async (input, init) => app.request(input, init, c.env, c.executionCtx));
+  return renderPage(c.req.raw, c.env, context);
+});
+
+export default app;
