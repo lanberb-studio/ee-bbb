@@ -4,7 +4,7 @@ import ExpandChromStickerImage from "../../../assets/images/stickers/expand-chro
 import RotateTextStickerImage from "../../../assets/images/stickers/rotate-text.png";
 import StarLikeStickerImage from "../../../assets/images/stickers/star-like.png";
 import StreetPaintStickerImage from "../../../assets/images/stickers/street-paint.png";
-import { getMobileFullWidthWithMargin, getSurfaceColor, isMobile } from "../../../canvas/utils";
+import { getMobileFullWidthWithMargin, getSurfaceColor, isMobile } from "../../_/canvas-engines/utils";
 import { PageLayout } from "../../_/components/PageLayout";
 import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
 import { useGlobalStore } from "../../_/hooks/useGlobalStore";

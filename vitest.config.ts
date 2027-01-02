@@ -1,11 +1,11 @@
+import mdx from "@mdx-js/rollup";
 import { defineConfig } from "vitest/config";
 
 // WorkersとReactのプラグインを読み込まないよう、vite.config.ts とは分ける
 export default defineConfig({
+  plugins: [{ enforce: "pre", ...mdx({ jsxImportSource: "@emotion/react" }) }],
   test: {
     include: ["src/**/*.test.ts"],
-    // 新しいディレクトリへの移行（#31・#37）でテストが入るまで、0件でも成功させる
-    passWithNoTests: true,
     coverage: {
       enabled: true,
       provider: "v8",

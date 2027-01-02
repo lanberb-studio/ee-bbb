@@ -1,11 +1,11 @@
 import { type FC, useEffect } from "react";
-import { getSurfaceColor } from "../../../canvas/utils";
-import type { TypeListBlogResponse } from "../../../server/schema";
+import { getSurfaceColor } from "../../_/canvas-engines/utils";
 import { PageLayout } from "../../_/components/PageLayout";
 import { PageTitle } from "../../_/components/PageTitle";
 import { useDataFetch } from "../../_/hooks/useDataFetch";
 import { useGlobalCanvas } from "../../_/hooks/useGlobalCanvas";
 import { useTheme } from "../../_/hooks/useTheme";
+import type { TypeListBlogResponse } from "../api/blog";
 import { BlogList } from "../components/BlogList";
 
 export const BlogListPage: FC = () => {
