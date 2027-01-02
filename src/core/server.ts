@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { RouterContextProvider } from "react-router";
 import { apiFetchContext } from "../features/_/api";
-import { blogs } from "../features/blog/api/blog";
+import { blogs } from "../features/blog/server";
 import { renderPage } from "./renderer";
 
 const app = new Hono<{ Bindings: Env }>();

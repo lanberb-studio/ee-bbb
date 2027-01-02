@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import type { FC } from "react";
 import { Text } from "../../_/components/Text";
-import type { TypeListBlogResponse } from "../api/blog";
+import type { TypeListBlogResponse } from "../server";
 
 const _List = styled.ul`
   display: grid;

@@ -9,7 +9,7 @@ const serverOnly = (): Plugin => ({
   enforce: "pre",
   applyToEnvironment: (environment) => environment.name === "client",
   load: {
-    filter: { id: /\/src\/(core\/(server|renderer)\.tsx?|features\/[^/]+\/api\/)/ },
+    filter: { id: /\/src\/(core\/(server|renderer)\.tsx?|features\/[^/]+\/server\.ts)/ },
     handler(id) {
       this.error(`サーバー専用のファイルを、ブラウザ側から読み込んでいます: ${id}`);
     },

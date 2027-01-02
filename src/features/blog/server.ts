@@ -22,13 +22,13 @@ interface BlogMeta {
 }
 
 export const blogs = new Hono().get("/", (c) => {
-  const blogModules = import.meta.glob<{ meta: BlogMeta }>("../../../../static/blogs/*.mdx", {
+  const blogModules = import.meta.glob<{ meta: BlogMeta }>("../../../static/blogs/*.mdx", {
     eager: true,
   });
 
   const list = Object.entries(blogModules)
     .map(([path, blog]) => {
-      const id = path.replace("../../../../static/blogs/", "").replace(".mdx", "");
+      const id = path.replace("../../../static/blogs/", "").replace(".mdx", "");
       return {
         id,
         title: blog.meta.title,

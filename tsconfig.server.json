@@ -41,5 +41,5 @@
 			"vite/client"
 		]
 	},
-	"include": ["worker-configuration.d.ts", "src/**/*.d.ts", "src/core/server.ts", "src/core/server.test.ts", "src/core/renderer.tsx", "src/features/*/api/**/*.ts"]
+	"include": ["worker-configuration.d.ts", "src/**/*.d.ts", "src/core/server.ts", "src/core/server.test.ts", "src/core/renderer.tsx", "src/features/*/server.ts", "src/features/*/server.test.ts"]
 }

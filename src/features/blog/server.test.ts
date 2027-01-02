@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blogs as api, ListBlogResponse } from "./blog";
+import { blogs as api, ListBlogResponse } from "./server";
 
 describe("blogs", () => {
   it("記事の一覧を、公開日の古い順に返す", async () => {
