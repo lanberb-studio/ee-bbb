@@ -26,5 +26,5 @@
 
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["src/core/server.ts", "src/core/server.test.ts", "src/core/renderer.tsx", "src/features/*/api/**/*.ts"]
+  "exclude": ["src/core/server.ts", "src/core/server.test.ts", "src/core/renderer.tsx"]
 }
