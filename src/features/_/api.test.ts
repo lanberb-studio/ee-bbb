@@ -1,6 +1,6 @@
 import { RouterContextProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { apiFetchContext } from "./apiFetchContext";
+import { apiFetchContext } from "./api";
 
 describe("apiFetchContext", () => {
   afterEach(() => {

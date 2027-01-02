@@ -1,6 +1,6 @@
 import { type LoaderFunctionArgs, RouterContextProvider } from "react-router";
 import { describe, expect, it } from "vitest";
-import { apiFetchContext } from "../../_/utils/apiFetchContext";
+import { apiFetchContext } from "../../_/api";
 import { blogListLoader } from "./blogListLoader";
 
 describe("blogListLoader", () => {

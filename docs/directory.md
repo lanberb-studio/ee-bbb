@@ -16,6 +16,7 @@ src/
 │   └── client.tsx          ブラウザの入口
 ├── features/           機能ごと
 │   ├── _/                  共通のもの。特定の機能を知らない
+│   │   ├── api.ts              loaderがAPIを呼ぶ方法。サーバーとブラウザで差し替える
 │   │   ├── components/         共通の部品。Button、Modal、Canvasなど
 │   │   ├── hooks/              共通のフックと、共有する値のContext
 │   │   ├── utils/              言語・テーマのCookieの読み書きと初回の判定など
@@ -26,6 +27,7 @@ src/
 │   │   └── components/         画面に固定で使うUI。Navigation、Header、Footer
 │   └── blog/               機能の例
 │       ├── pages/              ページ本体とloader
+│       ├── api.ts              画面側からAPIを呼ぶ窓口
 │       ├── api/                データごとのAPI。サーバー専用
 │       ├── components/         CSSも同じ場所
 │       ├── hooks/

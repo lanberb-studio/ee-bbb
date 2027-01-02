@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { RouterContextProvider } from "react-router";
-import { apiFetchContext } from "../features/_/utils/apiFetchContext";
+import { apiFetchContext } from "../features/_/api";
 import { blogs } from "../features/blog/api/blog";
 import { renderPage } from "./renderer";
 

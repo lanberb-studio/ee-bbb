@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { apiFetchContext } from "../../_/utils/apiFetchContext";
-import { createBlogApi } from "../utils/api";
+import { apiFetchContext } from "../../_/api";
+import { createBlogApi } from "../api";
 
 export const blogListLoader = async ({ context }: LoaderFunctionArgs) => {
   const response = await createBlogApi(context.get(apiFetchContext)).index.$get();
