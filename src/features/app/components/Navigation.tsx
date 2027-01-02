@@ -63,7 +63,7 @@ const _NavigationCellList = styled(Stack)`
     left: 0;
     width: ${_NavigationCellWidth_PC}px;
     height: 100%;
-    transform: translateX(var(--pseudoElementPositionX));
+    transform: translateX(calc(100% * var(--selectedIndex)));
     background-color: var(${({ theme }) => theme.surface.primaryInversed});
     box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.32);
 
@@ -86,14 +86,10 @@ export const Navigation: FC = () => {
     [theme],
   );
 
-  const pseudoElementPositionX = (() => {
-    const index = navKeys.findIndex((route) => `/${route}` === location.pathname);
-    const width =
-      typeof window !== "undefined" && window.matchMedia(MediaQuery.sp).matches
-        ? _NavigationCellWidth_SP
-        : _NavigationCellWidth_PC;
-    return width * Math.max(0, index);
-  })();
+  const selectedIndex = Math.max(
+    0,
+    navKeys.findIndex((route) => `/${route}` === location.pathname),
+  );
 
   return (
     <_NavigationTransitionItem
@@ -119,7 +115,7 @@ export const Navigation: FC = () => {
           backgroundColor="primary"
           style={
             {
-              "--pseudoElementPositionX": `${pseudoElementPositionX}px`,
+              "--selectedIndex": selectedIndex,
             } as CSSProperties
           }
         >

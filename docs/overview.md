@@ -18,11 +18,11 @@ flowchart TB
 
     subgraph cloudflare["Cloudflare"]
         subgraph worker["Worker（1つ）"]
-            server["server.ts<br>Honoで振り分け<br>言語・テーマのCookieを読む"]
+            server["core/server.ts<br>Honoで振り分け<br>言語・テーマのCookieを読む"]
             cache[("Workers Cache<br>言語・テーマ別のHTML")]
             renderer["renderer.tsx<br>SSR"]
             loader["各ページのloader"]
-            api["api/<br>HonoのAPI"]
+            api["機能ごとの server.ts<br>HonoのAPI"]
         end
         static["静的アセット<br>JS・CSS"]
         r2[("R2<br>画像・動画")]
@@ -50,7 +50,7 @@ flowchart TB
     subgraph features["features/"]
         app["app/<br>全ページ共通の外枠"]
         feature["機能ごと<br>pages・components など"]
-        api["機能ごとの api/<br>サーバー専用"]
+        api["機能ごとの server.ts<br>サーバー専用"]
         common["_/<br>共通の部品・フック・描画エンジン"]
     end
 

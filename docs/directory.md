@@ -16,6 +16,7 @@ src/
 │   └── client.tsx          ブラウザの入口
 ├── features/           機能ごと
 │   ├── _/                  共通のもの。特定の機能を知らない
+│   │   ├── api.ts              loaderがAPIを呼ぶ方法。サーバーとブラウザで差し替える
 │   │   ├── components/         共通の部品。Button、Modal、Canvasなど
 │   │   ├── hooks/              共通のフックと、共有する値のContext
 │   │   ├── utils/              言語・テーマのCookieの読み書きと初回の判定など
@@ -26,7 +27,8 @@ src/
 │   │   └── components/         画面に固定で使うUI。Navigation、Header、Footer
 │   └── blog/               機能の例
 │       ├── pages/              ページ本体とloader
-│       ├── api/                データごとのAPI。サーバー専用
+│       ├── api.ts              画面側からAPIを呼ぶ窓口
+│       ├── server.ts           HonoのAPI。サーバー専用
 │       ├── components/         CSSも同じ場所
 │       ├── hooks/
 │       └── utils/
@@ -45,12 +47,12 @@ src/
 
 - `core` → `features/app` → ほかの `features/<機能名>` → `features/_` の一方向
 - ほかの機能を読み込んでよいのは、`features/<機能名>/pages/` と `features/app/` のファイルだけ。`features/app/` を読み込んでよいのは `core` だけ
-- サーバー専用のファイル（`server.ts` `renderer.tsx` `features/<機能名>/api/`）は、ブラウザ側から読み込めないようにチェックする。型だけの読み込み（`import type`）はよい
+- サーバー専用のファイル（`core/server.ts` `core/renderer.tsx` `features/<機能名>/server.ts`）は、ブラウザ側から読み込めないようにチェックする。型だけの読み込み（`import type`）はよい
 - `shared/` は作らない
 
 ## 置き場所
 
 - 記事: `static/`。`public/` はViteがそのまま公開し、下書きも見えてしまうため使わない
-- API: `src/features/<機能名>/api/`。1ファイルに型（スキーマ）と処理を書く
+- API: `src/features/<機能名>/server.ts`。1ファイルに型（スキーマ）と処理を書く
 - テスト: 対象のファイルと同じ階層
 - 名前の付け方: `.claude/rules/naming-convention.md`

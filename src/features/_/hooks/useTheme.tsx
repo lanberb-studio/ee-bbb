@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { PrefersColorScheme } from "../../../components/styles/media";
 import { type ThemeMode, type ThemeState, themeKeyMap } from "../../../components/styles/theme";
+import { useIsHydrated } from "./useIsHydrated";
 
 type ThemeStore = {
   themeMode: ThemeMode | null;
@@ -26,9 +27,6 @@ const useThemeStore = create<ThemeStore>()(
 const ThemeStateContext = createContext<ThemeState | null>(null);
 
 const getSystemThemeMode = (): ThemeMode => {
-  if (typeof window === "undefined") {
-    return "light";
-  }
   if (window.matchMedia(PrefersColorScheme.light).matches) {
     return "light";
   }
@@ -39,7 +37,8 @@ export const ThemeStateProvider: FC<PropsWithChildren> = ({ children }) => {
   const persistedThemeMode = useThemeStore((s) => s.themeMode);
   const setThemeMode = useThemeStore((s) => s.setThemeMode);
 
-  const systemThemeMode = getSystemThemeMode();
+  const isHydrated = useIsHydrated();
+  const systemThemeMode = isHydrated ? getSystemThemeMode() : "light";
   const themeMode = persistedThemeMode ?? systemThemeMode;
 
   const change = useCallback(
